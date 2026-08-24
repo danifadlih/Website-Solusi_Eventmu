@@ -1,0 +1,2830 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Concept & Management — Solusi Event Mu</title>
+
+    <meta name="description"
+        content="Layanan Event Concept & Management Solusi Event Mu — konsep dan pengelolaan event yang dirancang sesuai tujuan, karakter, dan kebutuhan acara.">
+
+    <!-- =========================================================
+         GOOGLE FONT
+    ========================================================= -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+        /* =========================================================
+           ROOT
+        ========================================================= */
+
+        :root {
+            --ink: #14201c;
+            --ink-dark: #0c1512;
+            --ink-soft: #1b2a25;
+
+            --cream: #f6f2ea;
+            --cream-dark: #e9e2d5;
+
+            --accent: #ff4b2b;
+            --accent-light: #ff6548;
+
+            --white: #ffffff;
+            --muted: #68716c;
+
+            --border: rgba(20, 32, 28, .12);
+
+            --shadow:
+                0 20px 45px rgba(20, 32, 28, .10);
+
+            --shadow-hover:
+                0 30px 60px rgba(20, 32, 28, .17);
+
+            --radius: 18px;
+        }
+
+
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+
+        /* =========================================================
+           WRAPPER
+        ========================================================= */
+
+        .wrap {
+            width: min(1180px, 92%);
+            margin: auto;
+        }
+
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .concept-hero {
+            min-height: 560px;
+
+            position: relative;
+
+            display: flex;
+            align-items: center;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(90deg,
+                    rgba(12, 21, 18, .94),
+                    rgba(12, 21, 18, .72),
+                    rgba(12, 21, 18, .40)),
+                url("assets/Event .png");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+
+        .concept-hero::before {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            background:
+                linear-gradient(135deg,
+                    rgba(20, 32, 28, .70),
+                    transparent 70%);
+
+            pointer-events: none;
+        }
+
+
+        /* =========================================================
+           NAVIGATION
+        ========================================================= */
+
+        .top-nav {
+            position: absolute;
+
+            top: 0;
+            left: 0;
+            right: 0;
+
+            z-index: 10;
+
+            padding: 22px 0;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, .10);
+        }
+
+
+        .nav-inner {
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+        }
+
+
+        /* =========================================================
+           LOGO
+        ========================================================= */
+
+        .logo {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: var(--white);
+
+            font-size: 21px;
+            font-weight: 800;
+
+            transition: .3s ease;
+        }
+
+
+        .logo span {
+            color: var(--accent);
+        }
+
+
+        .logo-mark {
+            width: 38px;
+            height: 38px;
+
+            object-fit: contain;
+        }
+
+
+        /* =========================================================
+           HOME BUTTON
+        ========================================================= */
+
+        .home-btn {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 9px;
+
+            padding: 11px 20px;
+
+            border:
+                1px solid rgba(255, 75, 43, .85);
+
+            color: var(--white);
+
+            font-size: 13px;
+            font-weight: 700;
+
+            letter-spacing: .3px;
+
+            border-radius: 5px;
+
+            transition: .3s ease;
+        }
+
+
+        .home-btn:hover {
+            background: var(--accent);
+
+            border-color: var(--accent);
+
+            color: var(--white);
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 25px rgba(255, 75, 43, .25);
+        }
+
+
+        /* =========================================================
+           HERO CONTENT
+        ========================================================= */
+
+        .hero-content {
+            position: relative;
+
+            z-index: 2;
+
+            padding-top: 90px;
+        }
+
+
+        .eyebrow {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 18px;
+
+            color: var(--accent);
+
+            font-family: 'IBM Plex Mono', monospace;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+        }
+
+
+        .eyebrow::before {
+            content: "";
+
+            width: 32px;
+            height: 2px;
+
+            background: var(--accent);
+        }
+
+
+        .hero-content h1 {
+            max-width: 780px;
+
+            color: var(--white);
+
+            font-family: 'Anton', sans-serif;
+
+            font-size: clamp(48px, 7vw, 86px);
+
+            font-weight: 400;
+
+            line-height: .98;
+
+            letter-spacing: .5px;
+        }
+
+
+        .hero-content h1 em {
+            color: var(--accent);
+
+            font-style: normal;
+        }
+
+
+        .hero-description {
+            max-width: 650px;
+
+            margin-top: 25px;
+
+            color:
+                rgba(255, 255, 255, .80);
+
+            font-size: 17px;
+
+            line-height: 1.8;
+        }
+
+
+        /* =========================================================
+           MAIN CONTENT
+        ========================================================= */
+
+        .content-section {
+            padding: 100px 0;
+        }
+
+
+        /* =========================================================
+           INTRO
+        ========================================================= */
+
+        .intro-grid {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 70px;
+
+            align-items: center;
+
+            margin-bottom: 90px;
+        }
+
+
+        .intro-title h2 {
+            font-family: 'Anton', sans-serif;
+
+            font-size:
+                clamp(38px, 5vw, 60px);
+
+            font-weight: 400;
+
+            line-height: 1.05;
+        }
+
+
+        .intro-title h2 span {
+            color: var(--accent);
+        }
+
+
+        .intro-text p {
+            color: #59635e;
+
+            font-size: 16px;
+
+            line-height: 1.9;
+        }
+
+
+        .intro-text p+p {
+            margin-top: 18px;
+        }
+
+
+        /* =========================================================
+           SECTION HEADING
+        ========================================================= */
+
+        .section-heading {
+            margin-bottom: 45px;
+        }
+
+
+        .section-heading h2 {
+            font-family: 'Anton', sans-serif;
+
+            font-size:
+                clamp(36px, 5vw, 58px);
+
+            font-weight: 400;
+
+            line-height: 1;
+        }
+
+
+        .section-heading p {
+            max-width: 700px;
+
+            margin-top: 15px;
+
+            color: var(--muted);
+        }
+
+
+        /* =========================================================
+           SERVICE GRID
+        ========================================================= */
+
+        .service-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+        }
+
+
+        /* =========================================================
+           SERVICE CARD
+        ========================================================= */
+
+        .service-card {
+            position: relative;
+
+            overflow: hidden;
+
+            background: var(--white);
+
+            border:
+                1px solid rgba(20, 32, 28, .10);
+
+            border-radius: 16px;
+
+            box-shadow:
+                0 12px 30px rgba(20, 32, 28, .07);
+
+            transition:
+                transform .35s ease,
+                box-shadow .35s ease,
+                border-color .35s ease;
+        }
+
+
+        .service-card::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 3px;
+
+            background:
+                linear-gradient(90deg,
+                    var(--accent),
+                    var(--accent-light));
+        }
+
+
+        .service-card:hover {
+            transform: translateY(-5px);
+
+            border-color:
+                rgba(255, 75, 43, .25);
+
+            box-shadow:
+                0 20px 45px rgba(20, 32, 28, .12);
+        }
+
+
+        /* =========================================================
+           CARD MAIN
+        ========================================================= */
+
+        .service-main {
+            padding: 30px;
+
+            min-height: 235px;
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+
+        /* =========================================================
+           CARD NUMBER
+        ========================================================= */
+
+        .service-number {
+            display: block;
+
+            margin-bottom: 35px;
+
+            color: var(--accent);
+
+            font-family:
+                'IBM Plex Mono',
+                monospace;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            letter-spacing: 2px;
+        }
+
+
+        /* =========================================================
+           CARD TITLE
+        ========================================================= */
+
+        .service-title {
+            position: relative;
+
+            padding-bottom: 15px;
+
+            color: var(--ink);
+
+            font-size: 22px;
+
+            line-height: 1.25;
+        }
+
+
+        .service-title::after {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            bottom: 0;
+
+            width: 42px;
+            height: 2px;
+
+            background: var(--accent);
+
+            transition: width .35s ease;
+        }
+
+
+        .service-card:hover .service-title::after {
+            width: 65px;
+        }
+
+
+        /* =========================================================
+           DETAIL BUTTON
+        ========================================================= */
+
+        .detail-toggle {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            width: fit-content;
+
+            margin-top: auto;
+
+            padding: 10px 0 0;
+
+            border: none;
+
+            background: transparent;
+
+            color: var(--ink);
+
+            cursor: pointer;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            transition: .3s ease;
+        }
+
+
+        .detail-toggle span {
+            color: var(--accent);
+
+            font-size: 17px;
+
+            transition:
+                transform .3s ease;
+        }
+
+
+        .detail-toggle:hover {
+            color: var(--accent);
+        }
+
+
+        /* =========================================================
+           CARD DETAIL
+        ========================================================= */
+
+        .service-detail {
+            display: grid;
+
+            grid-template-rows: 0fr;
+
+            opacity: 0;
+
+            transition:
+                grid-template-rows .45s ease,
+                opacity .30s ease;
+        }
+
+
+        .service-detail-inner {
+            overflow: hidden;
+
+            min-height: 0;
+
+            padding:
+                0 30px;
+
+            transition:
+                padding .45s ease;
+        }
+
+
+        /* =========================================================
+           OPEN STATE
+        ========================================================= */
+
+        .service-card.active {
+            border-color:
+                rgba(255, 75, 43, .35);
+
+            box-shadow:
+                0 25px 55px rgba(20, 32, 28, .14);
+        }
+
+
+        .service-card.active .service-detail {
+            grid-template-rows: 1fr;
+
+            opacity: 1;
+        }
+
+
+        .service-card.active .service-detail-inner {
+            padding:
+                0 30px 30px;
+        }
+
+
+        .service-card.active .detail-toggle span {
+            transform: rotate(180deg);
+        }
+
+
+        /* =========================================================
+           DETAIL CONTENT
+        ========================================================= */
+
+        .service-detail-content {
+            padding-top: 22px;
+
+            border-top:
+                1px solid rgba(20, 32, 28, .08);
+        }
+
+
+        .service-detail-content p {
+            margin-bottom: 22px;
+
+            color: #626c67;
+
+            font-size: 14px;
+
+            line-height: 1.8;
+        }
+
+
+        /* =========================================================
+           CONSULT BUTTON
+        ========================================================= */
+
+        .consult-button {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 11px 17px;
+
+            background: var(--accent);
+
+            color: var(--white);
+
+            border-radius: 5px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            transition: .3s ease;
+        }
+
+
+        .consult-button:hover {
+            background: var(--ink);
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 20px rgba(20, 32, 28, .18);
+        }
+
+
+        /* =========================================================
+           CLOSE BUTTON
+        ========================================================= */
+
+        .close-detail {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            margin-top: 14px;
+
+            padding: 7px 0;
+
+            border: none;
+
+            background: transparent;
+
+            color: var(--muted);
+
+            cursor: pointer;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            transition: .3s ease;
+        }
+
+
+        .close-detail:hover {
+            color: var(--accent);
+        }
+
+
+        /* =========================================================
+           PROCESS SECTION
+        ========================================================= */
+
+        .process-section {
+            margin-top: 30px;
+
+            padding: 85px 0;
+
+            background: var(--ink);
+
+            color: var(--white);
+        }
+
+
+        .process-heading {
+            margin-bottom: 50px;
+        }
+
+
+        .process-heading h2 {
+            font-family: 'Anton', sans-serif;
+
+            font-size:
+                clamp(38px, 5vw, 58px);
+
+            font-weight: 400;
+
+            line-height: 1;
+        }
+
+
+        .process-heading p {
+            max-width: 650px;
+
+            margin-top: 15px;
+
+            color:
+                rgba(255, 255, 255, .65);
+        }
+
+
+        /* =========================================================
+           PROCESS GRID
+        ========================================================= */
+
+        .process-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 22px;
+        }
+
+
+        .process-card {
+            padding: 30px;
+
+            background:
+                rgba(255, 255, 255, .05);
+
+            border:
+                1px solid rgba(255, 255, 255, .10);
+
+            border-radius: 16px;
+
+            transition: .3s ease;
+        }
+
+
+        .process-card:hover {
+            transform: translateY(-6px);
+
+            border-color:
+                rgba(255, 75, 43, .55);
+
+            background:
+                rgba(255, 255, 255, .08);
+        }
+
+
+        .process-number {
+            display: block;
+
+            margin-bottom: 20px;
+
+            color: var(--accent);
+
+            font-family:
+                'IBM Plex Mono',
+                monospace;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            letter-spacing: 2px;
+        }
+
+
+        .process-card h3 {
+            margin-bottom: 10px;
+
+            font-size: 19px;
+        }
+
+
+        .process-card p {
+            color:
+                rgba(255, 255, 255, .62);
+
+            font-size: 14px;
+
+            line-height: 1.75;
+        }
+
+
+        /* =========================================================
+           WHY SECTION
+        ========================================================= */
+
+        .why-section {
+            padding: 100px 0;
+
+            background: var(--cream);
+        }
+
+
+        .why-grid {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 70px;
+
+            align-items: center;
+        }
+
+
+        /* =========================================================
+           WHY IMAGE
+        ========================================================= */
+
+        .why-image {
+            width: 100%;
+
+            height: 520px;
+
+            overflow: hidden;
+
+            position: relative;
+
+            border-radius: 20px;
+
+            background: #ddd;
+
+            box-shadow: var(--shadow);
+        }
+
+
+        .why-image::after {
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(180deg,
+                    transparent 60%,
+                    rgba(12, 21, 18, .18));
+
+            pointer-events: none;
+        }
+
+
+        .why-image img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            object-position: center;
+
+            transition:
+                transform .6s ease;
+        }
+
+
+        .why-image:hover img {
+            transform: scale(1.04);
+        }
+
+
+        /* =========================================================
+           WHY CONTENT
+        ========================================================= */
+
+        .why-content h2 {
+            margin-bottom: 25px;
+
+            font-family: 'Anton', sans-serif;
+
+            font-size:
+                clamp(38px, 5vw, 58px);
+
+            font-weight: 400;
+
+            line-height: 1;
+        }
+
+
+        .why-content h2 span {
+            color: var(--accent);
+        }
+
+
+        .why-content>p {
+            margin-bottom: 30px;
+
+            color: var(--muted);
+
+            line-height: 1.8;
+        }
+
+
+        /* =========================================================
+           WHY LIST
+        ========================================================= */
+
+        .why-list {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 18px;
+        }
+
+
+        .why-item {
+            display: flex;
+
+            gap: 18px;
+
+            align-items: flex-start;
+
+            padding: 18px;
+
+            background: var(--white);
+
+            border-radius: 13px;
+
+            border:
+                1px solid rgba(20, 32, 28, .05);
+
+            box-shadow:
+                0 10px 25px rgba(20, 32, 28, .07);
+
+            transition: .3s ease;
+        }
+
+
+        .why-item:hover {
+            transform: translateX(5px);
+
+            border-color:
+                rgba(255, 75, 43, .20);
+        }
+
+
+        .why-item-number {
+            flex-shrink: 0;
+
+            color: var(--accent);
+
+            font-family:
+                'IBM Plex Mono',
+                monospace;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        .why-item h3 {
+            margin-bottom: 3px;
+
+            font-size: 16px;
+        }
+
+
+        .why-item p {
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+
+        /* =========================================================
+           CTA
+        ========================================================= */
+
+        .cta-section {
+            padding: 80px 0;
+
+            background:
+                linear-gradient(135deg,
+                    #ff4b2b,
+                    #ff6548);
+        }
+
+
+        .cta-box {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 30px;
+        }
+
+
+        .cta-box h2 {
+            font-family: 'Anton', sans-serif;
+
+            font-size:
+                clamp(38px, 5vw, 58px);
+
+            font-weight: 400;
+
+            line-height: 1;
+        }
+
+
+        .cta-box p {
+            max-width: 600px;
+
+            margin-top: 12px;
+
+            color:
+                rgba(20, 32, 28, .72);
+        }
+
+
+        .cta-button {
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 14px 25px;
+
+            background: var(--ink);
+
+            color: var(--white);
+
+            border-radius: 5px;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            white-space: nowrap;
+
+            transition: .3s ease;
+        }
+
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+
+            background: #000;
+        }
+
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        footer {
+            padding: 60px 0 25px;
+
+            background: #0c1512;
+
+            color: var(--white);
+        }
+
+
+        .footer-grid {
+            display: grid;
+
+            grid-template-columns:
+                1.5fr 1fr 1fr;
+
+            gap: 50px;
+
+            padding-bottom: 50px;
+        }
+
+
+        .footer-brand p {
+            max-width: 420px;
+
+            margin-top: 18px;
+
+            color:
+                rgba(255, 255, 255, .55);
+
+            font-size: 14px;
+        }
+
+
+        footer h4 {
+            margin-bottom: 18px;
+
+            color: var(--accent);
+
+            font-family:
+                'IBM Plex Mono',
+                monospace;
+
+            font-size: 12px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.5px;
+        }
+
+
+        footer ul {
+            list-style: none;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 9px;
+        }
+
+
+        footer li {
+            color:
+                rgba(255, 255, 255, .55);
+
+            font-size: 14px;
+        }
+
+
+        footer a:hover {
+            color: var(--accent);
+        }
+
+
+        .footer-bottom {
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding-top: 20px;
+
+            border-top:
+                1px solid rgba(255, 255, 255, .10);
+
+            color:
+                rgba(255, 255, 255, .4);
+
+            font-size: 12px;
+        }
+
+
+        /* =========================================================
+           TABLET
+        ========================================================= */
+
+        @media (max-width: 900px) {
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .intro-grid,
+            .why-grid {
+                grid-template-columns: 1fr;
+
+                gap: 40px;
+            }
+
+            .why-image {
+                height: 450px;
+            }
+
+            .cta-box {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .footer-grid {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+        }
+
+
+        /* =========================================================
+           MOBILE
+        ========================================================= */
+
+        @media (max-width: 600px) {
+
+            .concept-hero {
+                min-height: 520px;
+
+                background-position:
+                    60% center;
+            }
+
+
+            .top-nav {
+                padding: 17px 0;
+            }
+
+
+            .logo {
+                font-size: 17px;
+            }
+
+
+            .logo-mark {
+                width: 32px;
+                height: 32px;
+            }
+
+
+            .home-btn {
+                padding: 9px 14px;
+
+                font-size: 12px;
+            }
+
+
+            .hero-content {
+                padding-top: 80px;
+            }
+
+
+            .hero-content h1 {
+                font-size: 46px;
+            }
+
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+
+            .content-section,
+            .why-section {
+                padding: 70px 0;
+            }
+
+
+            .intro-grid {
+                margin-bottom: 65px;
+            }
+
+
+            .service-grid {
+                gap: 16px;
+            }
+
+
+            .service-main {
+                min-height: 220px;
+
+                padding: 25px;
+            }
+
+
+            .service-detail-inner {
+                padding-left: 25px;
+                padding-right: 25px;
+            }
+
+
+            .service-card.active .service-detail-inner {
+                padding-left: 25px;
+                padding-right: 25px;
+                padding-bottom: 25px;
+            }
+
+
+            .service-title {
+                font-size: 20px;
+            }
+
+
+            .process-section {
+                padding: 65px 0;
+            }
+
+
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .why-image {
+                height: 350px;
+
+                border-radius: 16px;
+            }
+
+
+            .cta-section {
+                padding: 60px 0;
+            }
+
+
+            .cta-box {
+                align-items: stretch;
+            }
+
+
+            .cta-button {
+                width: 100%;
+            }
+
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+
+                gap: 35px;
+            }
+
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         HERO
+    ========================================================= -->
+
+    <header class="concept-hero">
+
+
+        <!-- NAVIGATION -->
+
+        <div class="top-nav">
+
+            <div class="wrap nav-inner">
+
+                <a href="index.html" class="logo">
+
+                    <img src="assets/logo-icon.png" alt="Logo Solusi Event Mu" class="logo-mark">
+
+                    Solusi<span>Event</span>Mu
+
+                </a>
+
+
+                <a href="index.html" class="home-btn">
+
+                    ← &nbsp; Kembali ke Home
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- HERO CONTENT -->
+
+        <div class="wrap hero-content">
+
+            <div class="eyebrow">
+                Event Concept & Management
+            </div>
+
+
+            <h1>
+                Konsep Event,
+                <em>Dirancang untuk Anda.</em>
+            </h1>
+
+
+            <p class="hero-description">
+
+                Konsep dan pengelolaan event yang dirancang
+                sesuai tujuan, karakter, dan kebutuhan acara —
+                dari ide awal hingga siap diterjemahkan menjadi
+                rencana pelaksanaan yang matang.
+
+            </p>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================================
+         MAIN
+    ========================================================= -->
+
+    <main>
+
+
+        <!-- =====================================================
+             INTRO
+        ====================================================== -->
+
+        <section class="content-section">
+
+            <div class="wrap">
+
+
+                <div class="intro-grid">
+
+
+                    <div class="intro-title">
+
+                        <div class="eyebrow">
+                            Concept Support
+                        </div>
+
+
+                        <h2>
+                            Kami bantu wujudkan
+                            <span>konsep yang tepat.</span>
+                        </h2>
+
+                    </div>
+
+
+                    <div class="intro-text">
+
+                        <p>
+
+                            Sebuah event yang berkesan selalu
+                            dimulai dari konsep yang kuat. Sebelum
+                            masuk ke tahap produksi, setiap acara
+                            memerlukan arah yang jelas — mulai dari
+                            tujuan, karakter audiens, tema, hingga
+                            alur cerita yang ingin disampaikan.
+
+                        </p>
+
+
+                        <p>
+
+                            Solusi Event Mu membantu client
+                            merancang dan mengembangkan konsep
+                            tersebut ke dalam berbagai jenis event,
+                            mulai dari corporate gathering,
+                            seminar, product launching, festival,
+                            wedding, hingga entertainment.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     SERVICE HEADING
+                ================================================== -->
+
+                <div class="section-heading">
+
+                    <div class="eyebrow">
+                        Our Services
+                    </div>
+
+
+                    <h2>
+                        10 Layanan Event Kami
+                    </h2>
+
+
+                    <p>
+
+                        Pilih layanan yang sesuai dengan kebutuhan
+                        acara Anda. Klik <strong>Lihat Detail</strong>
+                        untuk melihat penjelasan layanan.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     SERVICE CARDS
+                ================================================== -->
+
+                <div class="service-grid">
+
+
+                    <!-- =================================================
+                         01
+                    ================================================= -->
+
+                    <article class="service-card">
+
+                        <div class="service-main">
+
+                            <span class="service-number">
+                                01
+                            </span>
+
+
+                            <h3 class="service-title">
+                                Event Organizer & Management
+                            </h3>
+
+
+                            <button type="button" class="detail-toggle" onclick="toggleService(this)">
+
+                                Lihat Detail
+
+                                <span>↓</span>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="service-detail">
+
+                            <div class="service-detail-inner">
+
+                                <div class="service-detail-content">
+
+                                    <p>
+
+                                        Layanan pengelolaan event
+                                        secara menyeluruh, mulai dari
+                                        perencanaan konsep, koordinasi
+                                        vendor dan tim, penyusunan
+                                        timeline, hingga pengawasan
+                                        pelaksanaan acara.
+
+                                    </p>
+
+
+                                    <a href="index.html#contact" class="consult-button">
+
+                                        Konsultasi Sekarang →
+
+                                    </a>
+
+
+                                    <button type="button" class="close-detail" onclick="closeService(this)">
+
+                                        Tutup Detail ↑
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- =================================================
+                         02
+                    ================================================= -->
+
+                    <article class="service-card">
+
+                        <div class="service-main">
+
+                            <span class="service-number">
+                                02
+                            </span>
+
+
+                            <h3 class="service-title">
+                                Corporate Gathering
+                            </h3>
+
+
+                            <button type="button" class="detail-toggle" onclick="toggleService(this)">
+
+                                Lihat Detail
+
+                                <span>↓</span>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="service-detail">
+
+                            <div class="service-detail-inner">
+
+                                <div class="service-detail-content">
+
+                                    <p>
+
+                                        Perencanaan dan pengelolaan
+                                        company gathering, employee
+                                        gathering, family gathering,
+                                        anniversary perusahaan, serta
+                                        berbagai kegiatan internal
+                                        perusahaan.
+
+                                    </p>
+
+
+                                    <a href="index.html#contact" class="consult-button">
+
+                                        Konsultasi Sekarang →
+
+                                    </a>
+
+
+                                    <button type="button" class="close-detail" onclick="closeService(this)">
+
+                                        Tutup Detail ↑
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- =================================================
+                         03
+                    ================================================= -->
+
+                    <article class="service-card">
+
+                        <div class="service-main">
+
+                            <span class="service-number">
+                                03
+                            </span>
+
+
+                            <h3 class="service-title">
+                                Team Building & Outbound
+                            </h3>
+
+
+                            <button type="button" class="detail-toggle" onclick="toggleService(this)">
+
+                                Lihat Detail
+
+                                <span>↓</span>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="service-detail">
+
+                            <div class="service-detail-inner">
+
+                                <div class="service-detail-content">
+
+                                    <p>
+
+                                        Aktivitas yang dirancang untuk
+                                        meningkatkan teamwork,
+                                        komunikasi, leadership,
+                                        problem solving, dan bonding
+                                        antar peserta melalui kegiatan
+                                        yang interaktif dan menyenangkan.
+
+                                    </p>
+
+
+                                    <a href="index.html#contact" class="consult-button">
+
+                                        Konsultasi Sekarang →
+
+                                    </a>
+
+
+                                    <button type="button" class="close-detail" onclick="closeService(this)">
+
+                                        Tutup Detail ↑
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- =================================================
+                         04
+                    ================================================= -->
+
+                    <article class="service-card">
+
+                        <div class="service-main">
+
+                            <span class="service-number">
+                                04
+                            </span>
+
+
+                            <h3 class="service-title">
+                                Seminar, Workshop & Conference
+                            </h3>
+
+
+                            <button type="button" class="detail-toggle" onclick="toggleService(this)">
+
+                                Lihat Detail
+
+                                <span>↓</span>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="service-detail">
+
+                            <div class="service-detail-inner">
+
+                                <div class="service-detail-content">
+
+                                    <p>
+
+                                        Membantu merancang dan mengelola
+                                        seminar, workshop, training,
+                                        conference, talkshow, serta
+                                        kegiatan edukasi dengan alur
+                                        acara dan kebutuhan teknis
+                                        yang terencana.
+
+                                    </p>
+
+
+                                    <a href="index.html#contact" class="consult-button">
+
+                                        Konsultasi Sekarang →
+
+                                    </a>
+
+
+                                    <button type="button" class="close-detail" onclick="closeService(this)">
+
+                                        Tutup Detail ↑
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- =================================================
+                         05
+                    ================================================= -->
+
+                    <article class="service-card">
+
+                        <div class="service-main">
+
+                            <span class="service-number">
+                                05
+                            </span>
+
+
+                            <h3 class="service-title">
+                                Product Launching & Brand Activation
+                            </h3>
+
+
+                            <button type="button" class="detail-toggle" onclick="toggleService(this)">
+
+                                Lihat Detail
+
+                                <span>↓</span>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="service-detail">
+
+                            <div class="service-detail-inner">
+
+                                <div class="service-detail-content">
+
+                                    <p>
+
+                                        Pengembangan event untuk
+                                        memperkenalkan produk,
+                                        meningkatkan awareness,
+                                        membangun engagement, dan
+                                        menciptakan pengalaman brand
+                                        yang lebih dekat dengan audiens.
+
+                                    </p>
+
+
+                                    <a href="index.html#contact" class="consult-button">
+
+                                        Konsultasi Sekarang →
+
+                                    </a>
+
+
+                                    <button type="button" class="close-detail" onclick="closeService(this)">
+
+                                        Tutup Detail ↑
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- =================================================
+                         06
+                    ================================================= -->
+
+                    <article class="service-card">
+
+                        <div class="service-main">
+
+                            <span class="service-number">
+                                06
+                            </span>
+
+
+                            <h3 class="service-title">
+                                Exhibition & Expo
+                            </h3>
+
+
+                            <button type="button" class="detail-toggle" onclick="toggleService(this)">
+
+                                Lihat Detail
+
+                                <span>↓</span>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="service-detail">
+
+                            <div class="service-detail-inner">
+
+                                <div class="service-detail-content">
+
+                                    <p>
+
+                                        Perencanaan dan pengelolaan
+                                        exhibition, expo, booth,
+                                        tenant area, hingga kebutuhan
+                                        operasional dan koordinasi
+                                        selama kegiatan berlangsung.
+
+                                    </p>
+
+
+                                    <a href="index.html#contact" class="consult-button">
+
+                                        Konsultasi Sekarang →
+
+                                    </a>
+
+
+                                    <button type="button" class="close-detail" onclick="closeService(this)">
+
+                                        Tutup Detail ↑
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- =================================================
+                         07
+                    ================================================= -->
+
+                    <article class="service-card">
+
+                        <div class="service-main">
+
+                            <span class="service-number">
+                                07
+                            </span>
+
+
+                            <h3 class="service-title">
+                                Festival & Community Event
+                            </h3>
+
+
+                            <button type="button" class="detail-toggle" onclick="toggleService(this)">
+
+                                Lihat Detail
+
+                                <span>↓</span>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="service-detail">
+
+                            <div class="service-detail-inner">
+
+                                <div class="service-detail-content">
+
+                                    <p>
+
+                                        Konsep dan pengelolaan festival,
+                                        gathering komunitas, kompetisi,
+                                        serta acara publik dengan
+                                        pendekatan kreatif yang
+                                        disesuaikan dengan karakter
+                                        audiens.
+
+                                    </p>
+
+
+                                    <a href="index.html#contact" class="consult-button">
+
+                                        Konsultasi Sekarang →
+
+                                    </a>
+
+
+                                    <button type="button" class="close-detail" onclick="closeService(this)">
+
+                                        Tutup Detail ↑
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- =================================================
+                         08
+                    ================================================= -->
+
+                    <article class="service-card">
+
+                        <div class="service-main">
+
+                            <span class="service-number">
+                                08
+                            </span>
+
+
+                            <h3 class="service-title">
+                                Wedding & Private Event
+                            </h3>
+
+
+                            <button type="button" class="detail-toggle" onclick="toggleService(this)">
+
+                                Lihat Detail
+
+                                <span>↓</span>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="service-detail">
+
+                            <div class="service-detail-inner">
+
+                                <div class="service-detail-content">
+
+                                    <p>
+
+                                        Pengelolaan wedding, engagement,
+                                        birthday, graduation, private
+                                        party, dan berbagai acara
+                                        personal dengan konsep yang
+                                        disesuaikan dengan keinginan
+                                        client.
+
+                                    </p>
+
+
+                                    <a href="index.html#contact" class="consult-button">
+
+                                        Konsultasi Sekarang →
+
+                                    </a>
+
+
+                                    <button type="button" class="close-detail" onclick="closeService(this)">
+
+                                        Tutup Detail ↑
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- =================================================
+                         09
+                    ================================================= -->
+
+                    <article class="service-card">
+
+                        <div class="service-main">
+
+                            <span class="service-number">
+                                09
+                            </span>
+
+
+                            <h3 class="service-title">
+                                Event Production
+                            </h3>
+
+
+                            <button type="button" class="detail-toggle" onclick="toggleService(this)">
+
+                                Lihat Detail
+
+                                <span>↓</span>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="service-detail">
+
+                            <div class="service-detail-inner">
+
+                                <div class="service-detail-content">
+
+                                    <p>
+
+                                        Mendukung kebutuhan teknis event
+                                        seperti stage, sound system,
+                                        lighting, dekorasi, multimedia,
+                                        perlengkapan produksi, dan
+                                        kebutuhan teknis lainnya.
+
+                                    </p>
+
+
+                                    <a href="index.html#contact" class="consult-button">
+
+                                        Konsultasi Sekarang →
+
+                                    </a>
+
+
+                                    <button type="button" class="close-detail" onclick="closeService(this)">
+
+                                        Tutup Detail ↑
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- =================================================
+                         10
+                    ================================================= -->
+
+                    <article class="service-card">
+
+                        <div class="service-main">
+
+                            <span class="service-number">
+                                10
+                            </span>
+
+
+                            <h3 class="service-title">
+                                Creative Event & Entertainment
+                            </h3>
+
+
+                            <button type="button" class="detail-toggle" onclick="toggleService(this)">
+
+                                Lihat Detail
+
+                                <span>↓</span>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="service-detail">
+
+                            <div class="service-detail-inner">
+
+                                <div class="service-detail-content">
+
+                                    <p>
+
+                                        Pengembangan konsep kreatif,
+                                        MC, talent, performer,
+                                        entertainment, games,
+                                        dokumentasi, serta berbagai
+                                        kebutuhan kreatif untuk
+                                        menciptakan pengalaman event
+                                        yang lebih menarik.
+
+                                    </p>
+
+
+                                    <a href="index.html#contact" class="consult-button">
+
+                                        Konsultasi Sekarang →
+
+                                    </a>
+
+
+                                    <button type="button" class="close-detail" onclick="closeService(this)">
+
+                                        Tutup Detail ↑
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             PROCESS
+        ====================================================== -->
+
+        <section class="process-section">
+
+            <div class="wrap">
+
+
+                <div class="process-heading">
+
+                    <div class="eyebrow">
+                        Our Process
+                    </div>
+
+
+                    <h2>
+                        Bagaimana Kami Merancang Konsep?
+                    </h2>
+
+
+                    <p>
+
+                        Kami menggunakan proses yang terstruktur agar
+                        konsep event dapat dirancang dengan matang
+                        sebelum masuk ke tahap produksi dan
+                        pelaksanaan.
+
+                    </p>
+
+                </div>
+
+
+                <div class="process-grid">
+
+
+                    <div class="process-card">
+
+                        <span class="process-number">
+                            01
+                        </span>
+
+                        <h3>
+                            Consultation
+                        </h3>
+
+                        <p>
+
+                            Client menyampaikan tujuan, karakter,
+                            dan gambaran acara yang diinginkan.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="process-card">
+
+                        <span class="process-number">
+                            02
+                        </span>
+
+                        <h3>
+                            Concept Development
+                        </h3>
+
+                        <p>
+
+                            Kami menyusun ide, tema, dan alur acara
+                            sesuai dengan kebutuhan dan tujuan event.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="process-card">
+
+                        <span class="process-number">
+                            03
+                        </span>
+
+                        <h3>
+                            Concept Presentation
+                        </h3>
+
+                        <p>
+
+                            Konsep dipresentasikan dan didiskusikan
+                            bersama client hingga disepakati.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="process-card">
+
+                        <span class="process-number">
+                            04
+                        </span>
+
+                        <h3>
+                            Execution Planning
+                        </h3>
+
+                        <p>
+
+                            Konsep diterjemahkan menjadi rencana
+                            pelaksanaan yang siap dijalankan tim.
+
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             WHY CONCEPT
+        ====================================================== -->
+
+        <section class="why-section">
+
+            <div class="wrap">
+
+
+                <div class="why-grid">
+
+
+                    <div class="why-image">
+
+                        <img src="https://images.pexels.com/photos/15543113/pexels-photo-15543113.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                            alt="Diskusi dan brainstorming konsep event">
+
+                    </div>
+
+
+                    <div class="why-content">
+
+                        <div class="eyebrow">
+                            Why Concept & Management?
+                        </div>
+
+
+                        <h2>
+
+                            Event lebih
+                            <span>bermakna.</span>
+
+                        </h2>
+
+
+                        <p>
+
+                            Konsep yang kuat membuat setiap bagian
+                            acara — dari dekorasi, alur acara, hingga
+                            interaksi dengan audiens — terhubung
+                            dalam satu cerita yang sama.
+
+                        </p>
+
+
+                        <div class="why-list">
+
+
+                            <div class="why-item">
+
+                                <span class="why-item-number">
+                                    01
+                                </span>
+
+                                <div>
+
+                                    <h3>
+                                        Konsep yang Relevan
+                                    </h3>
+
+                                    <p>
+                                        Disesuaikan dengan tujuan
+                                        dan karakter acara.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="why-item">
+
+                                <span class="why-item-number">
+                                    02
+                                </span>
+
+                                <div>
+
+                                    <h3>
+                                        Satu Alur Cerita
+                                    </h3>
+
+                                    <p>
+                                        Setiap detail terhubung
+                                        dalam satu konsep besar.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="why-item">
+
+                                <span class="why-item-number">
+                                    03
+                                </span>
+
+                                <div>
+
+                                    <h3>
+                                        Lebih Berkesan
+                                    </h3>
+
+                                    <p>
+                                        Pengalaman peserta menjadi
+                                        lebih bermakna.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             CTA
+        ====================================================== -->
+
+        <section class="cta-section" id="contact">
+
+            <div class="wrap">
+
+
+                <div class="cta-box">
+
+
+                    <div>
+
+                        <h2>
+                            Punya Ide Event?
+                        </h2>
+
+
+                        <p>
+
+                            Ceritakan gambaran acaramu kepada kami
+                            dan mari kembangkan konsepnya bersama,
+                            sesuai dengan visi dan kebutuhan Anda.
+
+                        </p>
+
+                    </div>
+
+
+                    <a href="index.html#contact" class="cta-button">
+
+                        Konsultasi Sekarang →
+
+                    </a>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================= -->
+
+    <footer>
+
+        <div class="wrap">
+
+
+            <div class="footer-grid">
+
+
+                <!-- BRAND -->
+
+                <div class="footer-brand">
+
+                    <div class="logo">
+
+                        <img src="assets/logo-icon.png" alt="Logo Solusi Event Mu" class="logo-mark">
+
+                        Solusi<span>Event</span>Mu
+
+                    </div>
+
+
+                    <p>
+
+                        Partner untuk membantu client mewujudkan
+                        event yang terencana, profesional, kreatif,
+                        dan berkesan.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- NAVIGATION -->
+
+                <div>
+
+                    <h4>
+                        Navigation
+                    </h4>
+
+
+                    <ul>
+
+                        <li>
+                            <a href="index.html#hero">
+                                Home
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="index.html#about">
+                                About
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="index.html#services">
+                                Services
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="index.html#portfolio">
+                                Portfolio
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="index.html#contact">
+                                Contact
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+
+                <!-- SERVICES -->
+
+                <div>
+
+                    <h4>
+                        Services
+                    </h4>
+
+
+                    <ul>
+
+                        <li>
+                            <a href="licensing.html">
+                                Land & Event Licensing
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="products.html">
+                                Event Products
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="concepts.html">
+                                Event Concepts & Management
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="manpower.html">
+                                Event Manpower
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- FOOTER BOTTOM -->
+
+            <div class="footer-bottom">
+
+                <span>
+                    © 2026 Solusi Event Mu. All Rights Reserved.
+                </span>
+
+                <span>
+                    Dari Ide Menjadi Momen Berarti.
+                </span>
+
+            </div>
+
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =========================================================
+         JAVASCRIPT — CARD DETAIL
+    ========================================================= -->
+
+    <script>
+
+        function toggleService(button) {
+
+            const card =
+                button.closest('.service-card');
+
+            const isActive =
+                card.classList.contains('active');
+
+
+            /*
+             * Jika card sedang terbuka,
+             * tutup kembali.
+             */
+
+            if (isActive) {
+
+                card.classList.remove('active');
+
+                return;
+
+            }
+
+
+            /*
+             * Tutup card lain yang sedang terbuka.
+             */
+
+            document
+                .querySelectorAll('.service-card.active')
+                .forEach(function (openCard) {
+
+                    openCard.classList.remove('active');
+
+                });
+
+
+            /*
+             * Buka card yang dipilih.
+             */
+
+            card.classList.add('active');
+
+        }
+
+
+
+        function closeService(button) {
+
+            const card =
+                button.closest('.service-card');
+
+
+            card.classList.remove('active');
+
+
+            /*
+             * Kembalikan posisi scroll sedikit
+             * agar card tetap nyaman dilihat.
+             */
+
+            setTimeout(function () {
+
+                card.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+
+            }, 100);
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>
+```

@@ -1,0 +1,3115 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Land & Event Licensing — Solusi Event Mu</title>
+
+    <meta name="description"
+        content="Layanan Land & Event Licensing Solusi Event Mu untuk membantu kebutuhan perizinan, penggunaan lokasi, dan administrasi event.">
+
+
+    <!-- =========================================================
+         GOOGLE FONT
+    ========================================================= -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+        /* =========================================================
+           ROOT
+        ========================================================= */
+
+        :root {
+
+            --ink: #14201c;
+
+            --ink-dark: #0c1512;
+
+            --ink-soft: #1b2a25;
+
+            --cream: #f6f2ea;
+
+            --cream-dark: #e9e2d5;
+
+            --accent: #ff4b2b;
+
+            --accent-light: #ff6548;
+
+            --white: #ffffff;
+
+            --muted: #68716c;
+
+            --border: rgba(20, 32, 28, .12);
+
+            --shadow:
+                0 20px 45px rgba(20, 32, 28, .10);
+
+            --shadow-hover:
+                0 30px 60px rgba(20, 32, 28, .17);
+
+            --radius: 18px;
+
+        }
+
+
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+
+        html {
+
+            scroll-behavior: smooth;
+
+        }
+
+
+        body {
+
+            font-family: 'Inter', sans-serif;
+
+            background: var(--cream);
+
+            color: var(--ink);
+
+            line-height: 1.7;
+
+            overflow-x: hidden;
+
+        }
+
+
+        img {
+
+            max-width: 100%;
+
+            display: block;
+
+        }
+
+
+        a {
+
+            text-decoration: none;
+
+            color: inherit;
+
+        }
+
+
+        button {
+
+            font-family: inherit;
+
+        }
+
+
+        /* =========================================================
+           WRAPPER
+        ========================================================= */
+
+        .wrap {
+
+            width: min(1180px, 92%);
+
+            margin: auto;
+
+        }
+
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .licensing-hero {
+
+            min-height: 560px;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            overflow: hidden;
+
+            background:
+
+                linear-gradient(90deg,
+                    rgba(12, 21, 18, .94),
+                    rgba(12, 21, 18, .70),
+                    rgba(12, 21, 18, .38)),
+
+                url("assets/surat .png");
+
+            background-size: cover;
+
+            background-position: center;
+
+        }
+
+
+        .licensing-hero::before {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+
+                linear-gradient(135deg,
+                    rgba(20, 32, 28, .70),
+                    transparent 70%);
+
+            pointer-events: none;
+
+        }
+
+
+        /* =========================================================
+           NAVIGATION
+        ========================================================= */
+
+        .top-nav {
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            right: 0;
+
+            z-index: 10;
+
+            padding: 22px 0;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, .10);
+
+        }
+
+
+        .nav-inner {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+        }
+
+
+        /* =========================================================
+           LOGO
+        ========================================================= */
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: var(--white);
+
+            font-size: 21px;
+
+            font-weight: 800;
+
+            transition: .3s ease;
+
+        }
+
+
+        .logo span {
+
+            color: var(--accent);
+
+        }
+
+
+        .logo-mark {
+
+            width: 38px;
+
+            height: 38px;
+
+            object-fit: contain;
+
+        }
+
+
+        /* =========================================================
+           HOME BUTTON
+        ========================================================= */
+
+        .home-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 9px;
+
+            padding: 11px 20px;
+
+            border:
+                1px solid rgba(255, 75, 43, .85);
+
+            color: var(--white);
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            letter-spacing: .3px;
+
+            border-radius: 5px;
+
+            transition: .3s ease;
+
+        }
+
+
+        .home-btn:hover {
+
+            background: var(--accent);
+
+            border-color: var(--accent);
+
+            color: var(--white);
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 25px rgba(255, 75, 43, .25);
+
+        }
+
+
+        /* =========================================================
+           HERO CONTENT
+        ========================================================= */
+
+        .hero-content {
+
+            position: relative;
+
+            z-index: 2;
+
+            padding-top: 90px;
+
+        }
+
+
+        .eyebrow {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 18px;
+
+            color: var(--accent);
+
+            font-family: 'IBM Plex Mono', monospace;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+        }
+
+
+        .eyebrow::before {
+
+            content: "";
+
+            width: 32px;
+
+            height: 2px;
+
+            background: var(--accent);
+
+        }
+
+
+        .hero-content h1 {
+
+            max-width: 780px;
+
+            color: var(--white);
+
+            font-family: 'Anton', sans-serif;
+
+            font-size: clamp(48px, 7vw, 86px);
+
+            font-weight: 400;
+
+            line-height: .98;
+
+            letter-spacing: .5px;
+
+        }
+
+
+        .hero-content h1 em {
+
+            color: var(--accent);
+
+            font-style: normal;
+
+        }
+
+
+        .hero-description {
+
+            max-width: 650px;
+
+            margin-top: 25px;
+
+            color: rgba(255, 255, 255, .80);
+
+            font-size: 17px;
+
+            line-height: 1.8;
+
+        }
+
+
+        /* =========================================================
+           MAIN CONTENT
+        ========================================================= */
+
+        .content-section {
+
+            padding: 100px 0;
+
+        }
+
+
+        /* =========================================================
+           INTRO
+        ========================================================= */
+
+        .intro-grid {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 70px;
+
+            align-items: center;
+
+            margin-bottom: 90px;
+
+        }
+
+
+        .intro-title h2 {
+
+            font-family: 'Anton', sans-serif;
+
+            font-size: clamp(38px, 5vw, 60px);
+
+            font-weight: 400;
+
+            line-height: 1.05;
+
+        }
+
+
+        .intro-title h2 span {
+
+            color: var(--accent);
+
+        }
+
+
+        .intro-text p {
+
+            color: #59635e;
+
+            font-size: 16px;
+
+            line-height: 1.9;
+
+        }
+
+
+        .intro-text p+p {
+
+            margin-top: 18px;
+
+        }
+
+
+        /* =========================================================
+           SECTION HEADING
+        ========================================================= */
+
+        .section-heading {
+
+            margin-bottom: 45px;
+
+        }
+
+
+        .section-heading h2 {
+
+            font-family: 'Anton', sans-serif;
+
+            font-size: clamp(36px, 5vw, 58px);
+
+            font-weight: 400;
+
+            line-height: 1;
+
+        }
+
+
+        .section-heading p {
+
+            max-width: 700px;
+
+            margin-top: 15px;
+
+            color: var(--muted);
+
+        }
+
+
+        /* =========================================================
+           SUPPORT GRID
+        ========================================================= */
+
+        .support-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 24px;
+
+        }
+
+
+        /* =========================================================
+           SUPPORT CARD
+        ========================================================= */
+
+        .support-card {
+
+            position: relative;
+
+            background: var(--white);
+
+            border:
+                1px solid rgba(20, 32, 28, .08);
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 15px 40px rgba(20, 32, 28, .07);
+
+            transition:
+                transform .35s ease,
+                box-shadow .35s ease,
+                border-color .35s ease;
+
+        }
+
+
+        .support-card:hover {
+
+            transform: translateY(-7px);
+
+            box-shadow:
+                0 25px 55px rgba(20, 32, 28, .14);
+
+            border-color:
+                rgba(255, 75, 43, .25);
+
+        }
+
+
+        /* =========================================================
+           TOP ACCENT
+        ========================================================= */
+
+        .support-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 4px;
+
+            background:
+                linear-gradient(90deg,
+                    var(--accent),
+                    var(--accent-light));
+
+        }
+
+
+        /* =========================================================
+           CARD HEADER
+        ========================================================= */
+
+        .support-card-header {
+
+            padding: 30px 30px 26px;
+
+        }
+
+
+        .support-number {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            width: 46px;
+
+            height: 46px;
+
+            margin-bottom: 25px;
+
+            border-radius: 12px;
+
+            background:
+                rgba(255, 75, 43, .08);
+
+            color: var(--accent);
+
+            font-family:
+                'IBM Plex Mono',
+                monospace;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        .support-card h3 {
+
+            margin-bottom: 0;
+
+            color: var(--ink);
+
+            font-size: 21px;
+
+            line-height: 1.3;
+
+        }
+
+
+        /* =========================================================
+           DIVIDER
+        ========================================================= */
+
+        .support-divider {
+
+            width: 42px;
+
+            height: 2px;
+
+            margin-top: 18px;
+
+            background: var(--accent);
+
+            transition: width .35s ease;
+
+        }
+
+
+        .support-card:hover .support-divider {
+
+            width: 75px;
+
+        }
+
+
+        /* =========================================================
+           DETAIL BUTTON
+        ========================================================= */
+
+        .support-detail-btn {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            width: 100%;
+
+            padding: 17px 30px;
+
+            border: none;
+
+            border-top:
+                1px solid rgba(20, 32, 28, .07);
+
+            background:
+                rgba(246, 242, 234, .55);
+
+            color: var(--ink);
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            text-align: left;
+
+            cursor: pointer;
+
+            transition:
+                background .3s ease,
+                color .3s ease;
+
+        }
+
+
+        .support-detail-btn::after {
+
+            content: "↗";
+
+            font-size: 16px;
+
+            color: var(--accent);
+
+            transition:
+                transform .3s ease;
+
+        }
+
+
+        .support-detail-btn:hover {
+
+            background:
+                rgba(255, 75, 43, .07);
+
+            color: var(--accent);
+
+        }
+
+
+        .support-card.expanded .support-detail-btn {
+
+            background:
+                var(--ink);
+
+            color: var(--white);
+
+        }
+
+
+        .support-card.expanded .support-detail-btn::after {
+
+            transform:
+                rotate(90deg);
+
+        }
+
+
+        /* =========================================================
+           DETAIL CONTENT
+        ========================================================= */
+
+        .support-detail {
+
+            max-height: 0;
+
+            overflow: hidden;
+
+            opacity: 0;
+
+            transform:
+                translateY(-10px);
+
+            transition:
+                max-height .55s ease,
+                opacity .35s ease,
+                transform .35s ease;
+
+        }
+
+
+        .support-card.expanded .support-detail {
+
+            opacity: 1;
+
+            transform:
+                translateY(0);
+
+        }
+
+
+        .support-detail-inner {
+
+            padding: 25px 30px 30px;
+
+        }
+
+
+        .support-detail p {
+
+            color: #66706b;
+
+            font-size: 14px;
+
+            line-height: 1.85;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        /* =========================================================
+           DETAIL TAG
+        ========================================================= */
+
+        .support-detail-label {
+
+            display: inline-block;
+
+            margin-bottom: 12px;
+
+            padding: 5px 9px;
+
+            border-radius: 5px;
+
+            background:
+                rgba(255, 75, 43, .08);
+
+            color: var(--accent);
+
+            font-family:
+                'IBM Plex Mono',
+                monospace;
+
+            font-size: 10px;
+
+            font-weight: 600;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        /* =========================================================
+           CONSULTATION BUTTON
+        ========================================================= */
+
+        .support-consult-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            padding: 12px 17px;
+
+            border-radius: 6px;
+
+            background: var(--accent);
+
+            color: var(--white);
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            transition:
+                transform .3s ease,
+                background .3s ease,
+                box-shadow .3s ease;
+
+        }
+
+
+        .support-consult-btn:hover {
+
+            background:
+                #e83f22;
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 10px 22px rgba(255, 75, 43, .25);
+
+        }
+
+
+        /* =========================================================
+           PROCESS
+        ========================================================= */
+
+        .process-section {
+
+            margin-top: 100px;
+
+            padding: 85px 0;
+
+            background: var(--ink);
+
+            color: var(--white);
+
+        }
+
+
+        .process-heading {
+
+            margin-bottom: 50px;
+
+        }
+
+
+        .process-heading .eyebrow {
+
+            color: var(--accent);
+
+        }
+
+
+        .process-heading h2 {
+
+            font-family: 'Anton', sans-serif;
+
+            font-size: clamp(38px, 5vw, 58px);
+
+            font-weight: 400;
+
+            line-height: 1;
+
+        }
+
+
+        .process-heading p {
+
+            max-width: 650px;
+
+            margin-top: 15px;
+
+            color:
+                rgba(255, 255, 255, .65);
+
+        }
+
+
+        /* =========================================================
+           PROCESS GRID
+        ========================================================= */
+
+        .process-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 22px;
+
+        }
+
+
+        .process-card {
+
+            padding: 30px;
+
+            background:
+                rgba(255, 255, 255, .05);
+
+            border:
+                1px solid rgba(255, 255, 255, .10);
+
+            border-radius: 16px;
+
+            transition: .3s ease;
+
+        }
+
+
+        .process-card:hover {
+
+            transform:
+                translateY(-6px);
+
+            border-color:
+                rgba(255, 75, 43, .55);
+
+            background:
+                rgba(255, 255, 255, .08);
+
+        }
+
+
+        .process-number {
+
+            display: block;
+
+            margin-bottom: 20px;
+
+            color: var(--accent);
+
+            font-family:
+                'IBM Plex Mono',
+                monospace;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            letter-spacing: 2px;
+
+        }
+
+
+        .process-card h3 {
+
+            margin-bottom: 10px;
+
+            font-size: 19px;
+
+        }
+
+
+        .process-card p {
+
+            color:
+                rgba(255, 255, 255, .62);
+
+            font-size: 14px;
+
+            line-height: 1.75;
+
+        }
+
+
+        /* =========================================================
+           WHY SECTION
+        ========================================================= */
+
+        .why-section {
+
+            padding: 100px 0;
+
+            background: var(--cream);
+
+        }
+
+
+        .why-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 70px;
+
+            align-items: center;
+
+        }
+
+
+        /* =========================================================
+           WHY IMAGE
+        ========================================================= */
+
+        .why-image {
+
+            width: 100%;
+
+            height: 520px;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            box-shadow: var(--shadow);
+
+            background: #ddd;
+
+            position: relative;
+
+        }
+
+
+        .why-image::after {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(180deg,
+                    transparent 60%,
+                    rgba(12, 21, 18, .18));
+
+            pointer-events: none;
+
+        }
+
+
+        .why-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            object-position: center;
+
+            transition:
+                transform .6s ease;
+
+        }
+
+
+        .why-image:hover img {
+
+            transform:
+                scale(1.04);
+
+        }
+
+
+        /* =========================================================
+           WHY CONTENT
+        ========================================================= */
+
+        .why-content h2 {
+
+            margin-bottom: 25px;
+
+            font-family: 'Anton', sans-serif;
+
+            font-size:
+                clamp(38px, 5vw, 58px);
+
+            font-weight: 400;
+
+            line-height: 1;
+
+        }
+
+
+        .why-content h2 span {
+
+            color: var(--accent);
+
+        }
+
+
+        .why-content>p {
+
+            margin-bottom: 30px;
+
+            color: var(--muted);
+
+            line-height: 1.8;
+
+        }
+
+
+        /* =========================================================
+           WHY LIST
+        ========================================================= */
+
+        .why-list {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 18px;
+
+        }
+
+
+        .why-item {
+
+            display: flex;
+
+            gap: 18px;
+
+            align-items: flex-start;
+
+            padding: 18px;
+
+            background: var(--white);
+
+            border-radius: 13px;
+
+            box-shadow:
+                0 10px 25px rgba(20, 32, 28, .07);
+
+            border:
+                1px solid rgba(20, 32, 28, .05);
+
+            transition: .3s ease;
+
+        }
+
+
+        .why-item:hover {
+
+            transform:
+                translateX(5px);
+
+            border-color:
+                rgba(255, 75, 43, .20);
+
+        }
+
+
+        .why-item-number {
+
+            flex-shrink: 0;
+
+            color: var(--accent);
+
+            font-family:
+                'IBM Plex Mono',
+                monospace;
+
+            font-weight: 600;
+
+            font-size: 14px;
+
+        }
+
+
+        .why-item h3 {
+
+            margin-bottom: 3px;
+
+            font-size: 16px;
+
+        }
+
+
+        .why-item p {
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+        }
+
+
+        /* =========================================================
+           CTA
+        ========================================================= */
+
+        .cta-section {
+
+            padding: 80px 0;
+
+            background:
+                linear-gradient(135deg,
+                    #ff4b2b,
+                    #ff6548);
+
+        }
+
+
+        .cta-box {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 30px;
+
+        }
+
+
+        .cta-box h2 {
+
+            font-family:
+                'Anton',
+                sans-serif;
+
+            font-size:
+                clamp(38px, 5vw, 58px);
+
+            font-weight: 400;
+
+            line-height: 1;
+
+        }
+
+
+        .cta-box p {
+
+            max-width: 600px;
+
+            margin-top: 12px;
+
+            color:
+                rgba(20, 32, 28, .72);
+
+        }
+
+
+        .cta-button {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 14px 25px;
+
+            background: var(--ink);
+
+            color: var(--white);
+
+            border-radius: 5px;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            white-space: nowrap;
+
+            transition: .3s ease;
+
+            box-shadow:
+                0 10px 25px rgba(0, 0, 0, .15);
+
+        }
+
+
+        .cta-button:hover {
+
+            transform:
+                translateY(-3px);
+
+            background: #000;
+
+        }
+
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        footer {
+
+            padding: 60px 0 25px;
+
+            background: #0c1512;
+
+            color: var(--white);
+
+        }
+
+
+        .footer-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1.5fr 1fr 1fr;
+
+            gap: 50px;
+
+            padding-bottom: 50px;
+
+        }
+
+
+        .footer-brand p {
+
+            max-width: 420px;
+
+            margin-top: 18px;
+
+            color:
+                rgba(255, 255, 255, .55);
+
+            font-size: 14px;
+
+        }
+
+
+        footer h4 {
+
+            margin-bottom: 18px;
+
+            color: var(--accent);
+
+            font-family:
+                'IBM Plex Mono',
+                monospace;
+
+            font-size: 12px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.5px;
+
+        }
+
+
+        footer ul {
+
+            list-style: none;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 9px;
+
+        }
+
+
+        footer li {
+
+            color:
+                rgba(255, 255, 255, .55);
+
+            font-size: 14px;
+
+        }
+
+
+        footer a:hover {
+
+            color: var(--accent);
+
+        }
+
+
+        .footer-bottom {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding-top: 20px;
+
+            border-top:
+                1px solid rgba(255, 255, 255, .10);
+
+            color:
+                rgba(255, 255, 255, .4);
+
+            font-size: 12px;
+
+        }
+
+
+        /* =========================================================
+           TABLET
+        ========================================================= */
+
+        @media (max-width: 900px) {
+
+            .support-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .process-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .intro-grid,
+            .why-grid {
+
+                grid-template-columns: 1fr;
+
+                gap: 40px;
+
+            }
+
+
+            .why-image {
+
+                height: 450px;
+
+            }
+
+
+            .cta-box {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+
+            }
+
+
+            .footer-grid {
+
+                grid-template-columns:
+                    1fr 1fr;
+
+            }
+
+        }
+
+
+        /* =========================================================
+           MOBILE
+        ========================================================= */
+
+        @media (max-width: 600px) {
+
+            .licensing-hero {
+
+                min-height: 520px;
+
+                background-position:
+                    60% center;
+
+            }
+
+
+            .top-nav {
+
+                padding: 17px 0;
+
+            }
+
+
+            .logo {
+
+                font-size: 17px;
+
+            }
+
+
+            .logo-mark {
+
+                width: 32px;
+
+                height: 32px;
+
+            }
+
+
+            .home-btn {
+
+                padding: 9px 14px;
+
+                font-size: 12px;
+
+            }
+
+
+            .hero-content {
+
+                padding-top: 80px;
+
+            }
+
+
+            .hero-content h1 {
+
+                font-size: 52px;
+
+            }
+
+
+            .hero-description {
+
+                font-size: 14px;
+
+            }
+
+
+            .content-section,
+            .why-section {
+
+                padding: 70px 0;
+
+            }
+
+
+            .intro-grid {
+
+                margin-bottom: 65px;
+
+            }
+
+
+            .support-grid {
+
+                grid-template-columns: 1fr;
+
+                gap: 18px;
+
+            }
+
+
+            .support-card-header {
+
+                padding: 27px 24px 24px;
+
+            }
+
+
+            .support-detail-btn {
+
+                padding:
+                    16px 24px;
+
+            }
+
+
+            .support-detail-inner {
+
+                padding:
+                    23px 24px 27px;
+
+            }
+
+
+            .process-section {
+
+                margin-top: 60px;
+
+                padding: 65px 0;
+
+            }
+
+
+            .process-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .why-image {
+
+                height: 350px;
+
+                border-radius: 16px;
+
+            }
+
+
+            .cta-section {
+
+                padding: 60px 0;
+
+            }
+
+
+            .cta-button {
+
+                width: 100%;
+
+            }
+
+
+            .footer-grid {
+
+                grid-template-columns: 1fr;
+
+                gap: 35px;
+
+            }
+
+
+            .footer-bottom {
+
+                flex-direction: column;
+
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         HERO
+    ========================================================= -->
+
+    <header class="licensing-hero">
+
+
+        <!-- =====================================================
+             NAVBAR
+        ====================================================== -->
+
+        <div class="top-nav">
+
+            <div class="wrap nav-inner">
+
+
+                <a href="index.html" class="logo">
+
+                    <img src="assets/logo-icon.png" alt="Logo Solusi Event Mu" class="logo-mark">
+
+                    Solusi<span>Event</span>Mu
+
+                </a>
+
+
+                <a href="index.html" class="home-btn">
+
+                    ← &nbsp; Kembali ke Home
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             HERO CONTENT
+        ====================================================== -->
+
+        <div class="wrap hero-content">
+
+
+            <div class="eyebrow">
+
+                Land & Event Licensing
+
+            </div>
+
+
+            <h1>
+
+                Perizinan Event
+                <em>Tanpa Ribet.</em>
+
+            </h1>
+
+
+            <p class="hero-description">
+
+                Kami membantu mempersiapkan kebutuhan perizinan,
+                penggunaan lokasi, serta administrasi pendukung
+                agar event dapat berjalan lebih terencana,
+                profesional, dan sesuai dengan kebutuhan
+                penyelenggaraan acara.
+
+            </p>
+
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================================
+         MAIN
+    ========================================================= -->
+
+    <main>
+
+
+        <!-- =====================================================
+             INTRO
+        ====================================================== -->
+
+        <section class="content-section">
+
+            <div class="wrap">
+
+
+                <div class="intro-grid">
+
+
+                    <div class="intro-title">
+
+                        <div class="eyebrow">
+
+                            Licensing Support
+
+                        </div>
+
+
+                        <h2>
+
+                            Kami bantu urus
+                            <span>
+                                kebutuhan dasar event.
+                            </span>
+
+                        </h2>
+
+                    </div>
+
+
+                    <div class="intro-text">
+
+                        <p>
+
+                            Dalam penyelenggaraan sebuah event,
+                            kebutuhan tempat, perizinan, dan
+                            administrasi merupakan bagian penting
+                            yang perlu dipersiapkan sejak awal.
+                            Setiap event memiliki kebutuhan yang
+                            berbeda, mulai dari penggunaan venue,
+                            koordinasi dengan pihak terkait,
+                            hingga kelengkapan administrasi
+                            pendukung kegiatan.
+
+                        </p>
+
+
+                        <p>
+
+                            Solusi Event Mu membantu client
+                            mempersiapkan berbagai kebutuhan
+                            tersebut agar proses persiapan event
+                            dapat berjalan dengan baik dan lebih
+                            terarah.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     SUPPORT HEADING
+                ================================================== -->
+
+                <div class="section-heading">
+
+                    <div class="eyebrow">
+
+                        Our Support
+
+                    </div>
+
+
+                    <h2>
+
+                        Licensing Support
+
+                    </h2>
+
+
+                    <p>
+
+                        Beberapa kebutuhan yang dapat kami bantu
+                        dalam proses persiapan dan penyelenggaraan
+                        event.
+
+                    </p>
+
+                </div>
+
+
+                <!-- =================================================
+                     SUPPORT CARDS
+                ================================================== -->
+
+                <div class="support-grid">
+
+
+                    <!-- =================================================
+                         CARD 01
+                    ================================================== -->
+
+                    <article class="support-card">
+
+
+                        <div class="support-card-header">
+
+                            <span class="support-number">
+
+                                01
+
+                            </span>
+
+
+                            <h3>
+
+                                Location & Venue
+
+                            </h3>
+
+
+                            <div class="support-divider"></div>
+
+                        </div>
+
+
+                        <button type="button" class="support-detail-btn">
+
+                            Lihat Detail
+
+                        </button>
+
+
+                        <div class="support-detail">
+
+                            <div class="support-detail-inner">
+
+                                <span class="support-detail-label">
+
+                                    Location Support
+
+                                </span>
+
+
+                                <p>
+
+                                    Membantu kebutuhan penggunaan
+                                    lokasi atau venue yang diperlukan
+                                    untuk penyelenggaraan event,
+                                    sesuai dengan konsep, kapasitas,
+                                    dan kebutuhan kegiatan.
+
+                                </p>
+
+
+                                <a href="#" class="support-consult-btn" data-service-name="Location & Venue">
+
+                                    Konsultasi Sekarang →
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- =================================================
+                         CARD 02
+                    ================================================== -->
+
+                    <article class="support-card">
+
+
+                        <div class="support-card-header">
+
+                            <span class="support-number">
+
+                                02
+
+                            </span>
+
+
+                            <h3>
+
+                                Event Licensing
+
+                            </h3>
+
+
+                            <div class="support-divider"></div>
+
+                        </div>
+
+
+                        <button type="button" class="support-detail-btn">
+
+                            Lihat Detail
+
+                        </button>
+
+
+                        <div class="support-detail">
+
+                            <div class="support-detail-inner">
+
+                                <span class="support-detail-label">
+
+                                    Licensing Support
+
+                                </span>
+
+
+                                <p>
+
+                                    Membantu mempersiapkan kebutuhan
+                                    administrasi dan perizinan yang
+                                    berkaitan dengan penyelenggaraan
+                                    event agar kebutuhan dapat
+                                    dipersiapkan dengan lebih
+                                    terarah.
+
+                                </p>
+
+
+                                <a href="#" class="support-consult-btn" data-service-name="Event Licensing">
+
+                                    Konsultasi Sekarang →
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- =================================================
+                         CARD 03
+                    ================================================== -->
+
+                    <article class="support-card">
+
+
+                        <div class="support-card-header">
+
+                            <span class="support-number">
+
+                                03
+
+                            </span>
+
+
+                            <h3>
+
+                                Venue Coordination
+
+                            </h3>
+
+
+                            <div class="support-divider"></div>
+
+                        </div>
+
+
+                        <button type="button" class="support-detail-btn">
+
+                            Lihat Detail
+
+                        </button>
+
+
+                        <div class="support-detail">
+
+                            <div class="support-detail-inner">
+
+                                <span class="support-detail-label">
+
+                                    Coordination
+
+                                </span>
+
+
+                                <p>
+
+                                    Membantu koordinasi kebutuhan
+                                    dengan pihak venue agar berbagai
+                                    kebutuhan event dapat
+                                    dipersiapkan dengan lebih baik
+                                    sebelum acara berlangsung.
+
+                                </p>
+
+
+                                <a href="#" class="support-consult-btn" data-service-name="Venue Coordination">
+
+                                    Konsultasi Sekarang →
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- =================================================
+                         CARD 04
+                    ================================================== -->
+
+                    <article class="support-card">
+
+
+                        <div class="support-card-header">
+
+                            <span class="support-number">
+
+                                04
+
+                            </span>
+
+
+                            <h3>
+
+                                Administrative Support
+
+                            </h3>
+
+
+                            <div class="support-divider"></div>
+
+                        </div>
+
+
+                        <button type="button" class="support-detail-btn">
+
+                            Lihat Detail
+
+                        </button>
+
+
+                        <div class="support-detail">
+
+                            <div class="support-detail-inner">
+
+                                <span class="support-detail-label">
+
+                                    Administration
+
+                                </span>
+
+
+                                <p>
+
+                                    Dukungan administrasi yang
+                                    diperlukan dalam proses persiapan
+                                    penyelenggaraan acara agar
+                                    berbagai kebutuhan dapat
+                                    lebih terorganisir.
+
+                                </p>
+
+
+                                <a href="#" class="support-consult-btn" data-service-name="Administrative Support">
+
+                                    Konsultasi Sekarang →
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- =================================================
+                         CARD 05
+                    ================================================== -->
+
+                    <article class="support-card">
+
+
+                        <div class="support-card-header">
+
+                            <span class="support-number">
+
+                                05
+
+                            </span>
+
+
+                            <h3>
+
+                                Event Requirements
+
+                            </h3>
+
+
+                            <div class="support-divider"></div>
+
+                        </div>
+
+
+                        <button type="button" class="support-detail-btn">
+
+                            Lihat Detail
+
+                        </button>
+
+
+                        <div class="support-detail">
+
+                            <div class="support-detail-inner">
+
+                                <span class="support-detail-label">
+
+                                    Requirement Check
+
+                                </span>
+
+
+                                <p>
+
+                                    Membantu mengidentifikasi
+                                    kebutuhan administratif dan
+                                    teknis yang perlu dipersiapkan
+                                    sebelum event berlangsung.
+
+                                </p>
+
+
+                                <a href="#" class="support-consult-btn" data-service-name="Event Requirements">
+
+                                    Konsultasi Sekarang →
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- =================================================
+                         CARD 06
+                    ================================================== -->
+
+                    <article class="support-card">
+
+
+                        <div class="support-card-header">
+
+                            <span class="support-number">
+
+                                06
+
+                            </span>
+
+
+                            <h3>
+
+                                Coordination Support
+
+                            </h3>
+
+
+                            <div class="support-divider"></div>
+
+                        </div>
+
+
+                        <button type="button" class="support-detail-btn">
+
+                            Lihat Detail
+
+                        </button>
+
+
+                        <div class="support-detail">
+
+                            <div class="support-detail-inner">
+
+                                <span class="support-detail-label">
+
+                                    Event Coordination
+
+                                </span>
+
+
+                                <p>
+
+                                    Membantu koordinasi dengan pihak
+                                    terkait agar proses persiapan
+                                    event dapat berjalan lebih
+                                    terorganisir dan sesuai
+                                    kebutuhan acara.
+
+                                </p>
+
+
+                                <a href="#" class="support-consult-btn" data-service-name="Coordination Support">
+
+                                    Konsultasi Sekarang →
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================================
+             PROCESS
+        ========================================================= -->
+
+        <section class="process-section">
+
+            <div class="wrap">
+
+
+                <div class="process-heading">
+
+                    <div class="eyebrow">
+
+                        Our Process
+
+                    </div>
+
+
+                    <h2>
+
+                        Bagaimana Prosesnya?
+
+                    </h2>
+
+
+                    <p>
+
+                        Kami menggunakan proses yang terstruktur
+                        agar kebutuhan licensing dan venue dapat
+                        dipersiapkan sejak awal hingga tahap
+                        persiapan event.
+
+                    </p>
+
+                </div>
+
+
+                <div class="process-grid">
+
+
+                    <div class="process-card">
+
+                        <span class="process-number">
+
+                            01
+
+                        </span>
+
+
+                        <h3>
+
+                            Consultation
+
+                        </h3>
+
+
+                        <p>
+
+                            Client menyampaikan kebutuhan,
+                            konsep, lokasi, serta skala event
+                            yang akan diselenggarakan.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="process-card">
+
+                        <span class="process-number">
+
+                            02
+
+                        </span>
+
+
+                        <h3>
+
+                            Requirement Check
+
+                        </h3>
+
+
+                        <p>
+
+                            Kami mengidentifikasi kebutuhan
+                            venue dan administrasi yang
+                            diperlukan berdasarkan kebutuhan
+                            event.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="process-card">
+
+                        <span class="process-number">
+
+                            03
+
+                        </span>
+
+
+                        <h3>
+
+                            Coordination
+
+                        </h3>
+
+
+                        <p>
+
+                            Tim melakukan koordinasi dengan
+                            pihak terkait sesuai kebutuhan
+                            event dan venue.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="process-card">
+
+                        <span class="process-number">
+
+                            04
+
+                        </span>
+
+
+                        <h3>
+
+                            Preparation
+
+                        </h3>
+
+
+                        <p>
+
+                            Kebutuhan dipersiapkan sehingga
+                            event dapat memasuki tahap
+                            pelaksanaan dengan lebih terarah.
+
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================================
+             WHY LICENSING
+        ========================================================= -->
+
+        <section class="why-section">
+
+            <div class="wrap">
+
+
+                <div class="why-grid">
+
+
+                    <div class="why-image">
+
+                        <img src="https://images.pexels.com/photos/1190297/pexels-photo-1190297.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                            alt="Persiapan venue event">
+
+                    </div>
+
+
+                    <div class="why-content">
+
+
+                        <div class="eyebrow">
+
+                            Why Licensing Support?
+
+                        </div>
+
+
+                        <h2>
+
+                            Persiapan lebih
+                            <span>
+
+                                terarah.
+
+                            </span>
+
+                        </h2>
+
+
+                        <p>
+
+                            Kebutuhan perizinan dan venue
+                            merupakan bagian penting dari
+                            persiapan sebuah event. Dengan
+                            koordinasi yang lebih terstruktur,
+                            berbagai kebutuhan dapat dipersiapkan
+                            sejak awal sehingga proses menuju
+                            pelaksanaan event menjadi lebih
+                            terorganisir.
+
+                        </p>
+
+
+                        <div class="why-list">
+
+
+                            <div class="why-item">
+
+                                <span class="why-item-number">
+
+                                    01
+
+                                </span>
+
+
+                                <div>
+
+                                    <h3>
+
+                                        Lebih Terorganisir
+
+                                    </h3>
+
+
+                                    <p>
+
+                                        Kebutuhan event dipetakan
+                                        sejak tahap awal.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="why-item">
+
+                                <span class="why-item-number">
+
+                                    02
+
+                                </span>
+
+
+                                <div>
+
+                                    <h3>
+
+                                        Hemat Waktu
+
+                                    </h3>
+
+
+                                    <p>
+
+                                        Proses koordinasi menjadi
+                                        lebih terarah.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="why-item">
+
+                                <span class="why-item-number">
+
+                                    03
+
+                                </span>
+
+
+                                <div>
+
+                                    <h3>
+
+                                        Satu Partner
+
+                                    </h3>
+
+
+                                    <p>
+
+                                        Kebutuhan event dapat
+                                        dikoordinasikan melalui
+                                        satu partner.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================================
+             CTA
+        ========================================================= -->
+
+        <section class="cta-section">
+
+            <div class="wrap">
+
+
+                <div class="cta-box">
+
+
+                    <div>
+
+                        <h2>
+
+                            Punya Rencana Event?
+
+                        </h2>
+
+
+                        <p>
+
+                            Ceritakan kebutuhan eventmu kepada
+                            kami dan mari diskusikan solusi yang
+                            paling sesuai dengan kebutuhan
+                            acara.
+
+                        </p>
+
+                    </div>
+
+
+                    <a href="index.html#contact" class="cta-button">
+
+                        Konsultasi Sekarang →
+
+                    </a>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================= -->
+
+    <footer>
+
+        <div class="wrap">
+
+
+            <div class="footer-grid">
+
+
+                <!-- BRAND -->
+
+                <div class="footer-brand">
+
+
+                    <div class="logo">
+
+                        <img src="assets/logo-icon.png" alt="Logo Solusi Event Mu" class="logo-mark">
+
+                        Solusi<span>Event</span>Mu
+
+                    </div>
+
+
+                    <p>
+
+                        Partner untuk membantu client
+                        mewujudkan event yang terencana,
+                        profesional, kreatif, dan berkesan.
+
+                    </p>
+
+                </div>
+
+
+                <!-- NAVIGATION -->
+
+                <div>
+
+                    <h4>
+
+                        Navigation
+
+                    </h4>
+
+
+                    <ul>
+
+                        <li>
+
+                            <a href="index.html#hero">
+
+                                Home
+
+                            </a>
+
+                        </li>
+
+
+                        <li>
+
+                            <a href="index.html#about">
+
+                                About
+
+                            </a>
+
+                        </li>
+
+
+                        <li>
+
+                            <a href="index.html#services">
+
+                                Services
+
+                            </a>
+
+                        </li>
+
+
+                        <li>
+
+                            <a href="index.html#portfolio">
+
+                                Portfolio
+
+                            </a>
+
+                        </li>
+
+
+                        <li>
+
+                            <a href="index.html#contact">
+
+                                Contact
+
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- SERVICES -->
+
+                <div>
+
+                    <h4>
+
+                        Services
+
+                    </h4>
+
+
+                    <ul>
+
+                        <li>
+
+                            <a href="licensing.html">
+
+                                Land & Event Licensing
+
+                            </a>
+
+                        </li>
+
+
+                        <li>
+
+                            <a href="products.html">
+
+                                Event Products
+
+                            </a>
+
+                        </li>
+
+
+                        <li>
+
+                            <a href="concepts.html">
+
+                                Event Concepts & Management
+
+                            </a>
+
+                        </li>
+
+
+                        <li>
+
+                            <a href="manpower.html">
+
+                                Event Manpower
+
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- FOOTER BOTTOM -->
+
+            <div class="footer-bottom">
+
+
+                <span>
+
+                    © 2026 Solusi Event Mu.
+                    All Rights Reserved.
+
+                </span>
+
+
+                <span>
+
+                    Dari Ide Menjadi Momen Berarti.
+
+                </span>
+
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================================
+         LICENSING SUPPORT JAVASCRIPT
+         TIDAK PERLU DITAMBAHKAN KE JS UTAMA
+    ========================================================= -->
+
+    <script>
+
+        document.addEventListener(
+            'DOMContentLoaded',
+            function () {
+
+
+                /* =================================================
+                   LICENSING SUPPORT
+                ================================================= */
+
+
+                const cards =
+                    document.querySelectorAll(
+                        '.support-card'
+                    );
+
+
+                cards.forEach(function (card) {
+
+
+                    const button =
+                        card.querySelector(
+                            '.support-detail-btn'
+                        );
+
+
+                    const detail =
+                        card.querySelector(
+                            '.support-detail'
+                        );
+
+
+                    if (!button || !detail) {
+
+                        return;
+
+                    }
+
+
+                    button.addEventListener(
+                        'click',
+                        function () {
+
+
+                            const isOpen =
+                                card.classList.contains(
+                                    'expanded'
+                                );
+
+
+                            /* =====================================
+                               TUTUP CARD LAIN
+                            ===================================== */
+
+                            cards.forEach(
+                                function (otherCard) {
+
+                                    if (
+                                        otherCard !== card
+                                    ) {
+
+                                        otherCard.classList.remove(
+                                            'expanded'
+                                        );
+
+
+                                        const otherDetail =
+                                            otherCard.querySelector(
+                                                '.support-detail'
+                                            );
+
+
+                                        const otherButton =
+                                            otherCard.querySelector(
+                                                '.support-detail-btn'
+                                            );
+
+
+                                        if (otherDetail) {
+
+                                            otherDetail.style.maxHeight =
+                                                '0px';
+
+                                        }
+
+
+                                        if (otherButton) {
+
+                                            otherButton.textContent =
+                                                'Lihat Detail';
+
+                                        }
+
+                                    }
+
+                                }
+                            );
+
+
+                            /* =====================================
+                               BUKA CARD
+                            ===================================== */
+
+                            if (!isOpen) {
+
+
+                                card.classList.add(
+                                    'expanded'
+                                );
+
+
+                                detail.style.maxHeight =
+                                    detail.scrollHeight +
+                                    'px';
+
+
+                                button.textContent =
+                                    'Tutup Detail';
+
+
+                            }
+
+
+                            /* =====================================
+                               TUTUP CARD
+                            ===================================== */
+
+                            else {
+
+
+                                card.classList.remove(
+                                    'expanded'
+                                );
+
+
+                                detail.style.maxHeight =
+                                    '0px';
+
+
+                                button.textContent =
+                                    'Lihat Detail';
+
+                            }
+
+                        }
+                    );
+
+                });
+
+
+                /* =================================================
+                   CONSULTATION BUTTON
+                ================================================= */
+
+                const consultationButtons =
+                    document.querySelectorAll(
+                        '.support-consult-btn'
+                    );
+
+
+                consultationButtons.forEach(
+                    function (button) {
+
+
+                        button.addEventListener(
+                            'click',
+                            function (event) {
+
+
+                                event.preventDefault();
+
+
+                                const serviceName =
+                                    button.getAttribute(
+                                        'data-service-name'
+                                    ) ||
+                                    'Licensing Support';
+
+
+                                /*
+                                 * GANTI NOMOR INI DENGAN
+                                 * NOMOR WHATSAPP ADMIN
+                                 *
+                                 * Contoh:
+                                 * 6281234567890
+                                 */
+
+                                const WA_NUMBER =
+                                    '628XXXXXXXXXX';
+
+
+                                const message =
+                                    `Halo Solusi Event Mu,
+
+Saya ingin berkonsultasi mengenai layanan ${serviceName}.
+
+Mohon informasi lebih lanjut mengenai layanan tersebut.
+
+Terima kasih.`;
+
+
+                                window.open(
+                                    `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`,
+                                    '_blank'
+                                );
+
+                            }
+                        );
+
+                    });
+
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>

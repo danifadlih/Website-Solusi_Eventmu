@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Manpower — Solusi Event Mu</title>
+
+    <meta name="description"
+        content="Layanan Event Manpower Solusi Event Mu — menyediakan tenaga profesional untuk membantu kebutuhan operasional dan pelaksanaan event.">
+
+    <!-- =========================================================
+         GOOGLE FONT
+    ========================================================= -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+        /* =========================================================
+           ROOT
+        ========================================================= */
+
+        :root {
+            --ink: #14201c;
+            --ink-dark: #0c1512;
+            --ink-soft: #1b2a25;
+
+            --cream: #f6f2ea;
+            --cream-dark: #e9e2d5;
+
+            --accent: #ff4b2b;
+            --accent-light: #ff6548;
+
+            --white: #ffffff;
+            --muted: #68716c;
+
+            --border: rgba(20, 32, 28, .12);
+
+            --shadow:
+                0 20px 45px rgba(20, 32, 28, .10);
+
+            --shadow-hover:
+                0 30px 60px rgba(20, 32, 28, .17);
+
+            --radius: 18px;
+        }
+
+
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+
+        /* =========================================================
+           WRAPPER
+        ========================================================= */
+
+        .wrap {
+            width: min(1180px, 92%);
+            margin: auto;
+        }
+
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .manpower-hero {
+            min-height: 560px;
+
+            position: relative;
+
+            display: flex;
+            align-items: center;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(90deg,
+                    rgba(12, 21, 18, .94),
+                    rgba(12, 21, 18, .72),
+                    rgba(12, 21, 18, .40)),
+                url("assets/power.png");
+
+            background-size: cover;
+
+            background-position: center;
+        }
+
+
+        .manpower-hero::before {
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(135deg,
+                    rgba(20, 32, 28, .70),
+                    transparent 70%);
+
+            pointer-events: none;
+        }
+
+
+        /* =========================================================
+           NAVIGATION
+        ========================================================= */
+
+        .top-nav {
+            position: absolute;
+
+            top: 0;
+            left: 0;
+            right: 0;
+
+            z-index: 10;
+
+            padding: 22px 0;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, .10);
+        }
+
+
+        .nav-inner {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        /* =========================================================
+           LOGO
+        ========================================================= */
+
+        .logo {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: var(--white);
+
+            font-size: 21px;
+
+            font-weight: 800;
+
+            transition: .3s ease;
+        }
+
+
+        .logo span {
+            color: var(--accent);
+        }
+
+
+        .logo-mark {
+            width: 38px;
+            height: 38px;
+
+            object-fit: contain;
+        }
+
+
+        /* =========================================================
+           HOME BUTTON
+        ========================================================= */
+
+        .home-btn {
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 9px;
+
+            padding: 11px 20px;
+
+            border:
+                1px solid rgba(255, 75, 43, .85);
+
+            color: var(--white);
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            letter-spacing: .3px;
+
+            border-radius: 5px;
+
+            transition: .3s ease;
+        }
+
+
+        .home-btn:hover {
+            background: var(--accent);
+
+            border-color: var(--accent);
+
+            color: var(--white);
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 25px rgba(255, 75, 43, .25);
+        }
+
+
+        /* =========================================================
+           HERO CONTENT
+        ========================================================= */
+
+        .hero-content {
+            position: relative;
+
+            z-index: 2;
+
+            padding-top: 90px;
+        }
+
+
+        .eyebrow {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 18px;
+
+            color: var(--accent);
+
+            font-family: 'IBM Plex Mono', monospace;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+        }
+
+
+        .eyebrow::before {
+            content: "";
+
+            width: 32px;
+            height: 2px;
+
+            background: var(--accent);
+        }
+
+
+        .hero-content h1 {
+            max-width: 800px;
+
+            color: var(--white);
+
+            font-family: 'Anton', sans-serif;
+
+            font-size: clamp(48px, 7vw, 86px);
+
+            font-weight: 400;
+
+            line-height: .98;
+
+            letter-spacing: .5px;
+        }
+
+
+        .hero-content h1 em {
+            color: var(--accent);
+
+            font-style: normal;
+        }
+
+
+        .hero-description {
+            max-width: 650px;
+
+            margin-top: 25px;
+
+            color: rgba(255, 255, 255, .80);
+
+            font-size: 17px;
+
+            line-height: 1.8;
+        }
+
+
+        /* =========================================================
+           MAIN SECTION
+        ========================================================= */
+
+        .content-section {
+            padding: 100px 0;
+        }
+
+
+        /* =========================================================
+           INTRO
+        ========================================================= */
+
+        .intro-grid {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 70px;
+
+            align-items: center;
+
+            margin-bottom: 90px;
+        }
+
+
+        .intro-title h2 {
+            font-family: 'Anton', sans-serif;
+
+            font-size: clamp(38px, 5vw, 60px);
+
+            font-weight: 400;
+
+            line-height: 1.05;
+        }
+
+
+        .intro-title h2 span {
+            color: var(--accent);
+        }
+
+
+        .intro-text p {
+            color: #59635e;
+
+            font-size: 16px;
+
+            line-height: 1.9;
+        }
+
+
+        .intro-text p+p {
+            margin-top: 18px;
+        }
+
+
+        /* =========================================================
+           SECTION HEADING
+        ========================================================= */
+
+        .section-heading {
+            margin-bottom: 45px;
+        }
+
+
+        .section-heading h2 {
+            font-family: 'Anton', sans-serif;
+
+            font-size: clamp(36px, 5vw, 58px);
+
+            font-weight: 400;
+
+            line-height: 1;
+        }
+
+
+        .section-heading p {
+            max-width: 700px;
+
+            margin-top: 15px;
+
+            color: var(--muted);
+        }
+
+
+        /* =========================================================
+           MANPOWER GRID
+        ========================================================= */
+
+        .manpower-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+        }
+
+
+        /* =========================================================
+           MANPOWER CARD
+        ========================================================= */
+
+        .manpower-card {
+            position: relative;
+
+            background: var(--white);
+
+            border:
+                1px solid rgba(20, 32, 28, .08);
+
+            border-radius: var(--radius);
+
+            overflow: hidden;
+
+            box-shadow: var(--shadow);
+
+            transition:
+                transform .35s ease,
+                box-shadow .35s ease,
+                border-color .35s ease;
+        }
+
+
+        .manpower-card::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 4px;
+
+            background:
+                linear-gradient(90deg,
+                    var(--accent),
+                    var(--accent-light));
+        }
+
+
+        .manpower-card:hover {
+            transform: translateY(-5px);
+
+            box-shadow: var(--shadow-hover);
+
+            border-color:
+                rgba(255, 75, 43, .25);
+        }
+
+
+        /* =========================================================
+           CARD HEADER
+        ========================================================= */
+
+        .card-header {
+            width: 100%;
+
+            display: flex;
+
+            align-items: flex-start;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding: 30px;
+
+            background: transparent;
+
+            border: none;
+
+            color: var(--ink);
+
+            text-align: left;
+
+            cursor: pointer;
+        }
+
+
+        .card-left {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 15px;
+        }
+
+
+        .card-number {
+            color: var(--accent);
+
+            font-family: 'IBM Plex Mono', monospace;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            letter-spacing: 2px;
+        }
+
+
+        .card-title {
+            font-size: 20px;
+
+            font-weight: 700;
+
+            line-height: 1.35;
+        }
+
+
+        .card-line {
+            width: 40px;
+
+            height: 2px;
+
+            background: var(--accent);
+
+            transition: .3s ease;
+        }
+
+
+        .card-toggle {
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            width: 36px;
+            height: 36px;
+
+            border:
+                1px solid rgba(255, 75, 43, .25);
+
+            border-radius: 50%;
+
+            color: var(--accent);
+
+            font-size: 18px;
+
+            transition: .35s ease;
+        }
+
+
+        .manpower-card.active .card-toggle {
+            background: var(--accent);
+
+            color: var(--white);
+
+            transform: rotate(180deg);
+        }
+
+
+        .manpower-card.active .card-line {
+            width: 70px;
+        }
+
+
+        /* =========================================================
+           CARD DETAIL
+        ========================================================= */
+
+        .card-detail {
+            display: grid;
+
+            grid-template-rows: 0fr;
+
+            transition:
+                grid-template-rows .45s ease;
+        }
+
+
+        .card-detail-inner {
+            min-height: 0;
+
+            overflow: hidden;
+        }
+
+
+        .manpower-card.active .card-detail {
+            grid-template-rows: 1fr;
+        }
+
+
+        .detail-content {
+            padding:
+                0 30px 30px;
+
+            border-top:
+                1px solid rgba(20, 32, 28, .07);
+        }
+
+
+        .detail-content p {
+            padding-top: 25px;
+
+            color: var(--muted);
+
+            font-size: 14px;
+
+            line-height: 1.8;
+        }
+
+
+        .consult-btn {
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin-top: 20px;
+
+            padding: 11px 18px;
+
+            background: var(--ink);
+
+            color: var(--white);
+
+            border-radius: 5px;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            transition: .3s ease;
+        }
+
+
+        .consult-btn:hover {
+            background: var(--accent);
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================================================
+           PROCESS
+        ========================================================= */
+
+        .process-section {
+            padding: 90px 0;
+
+            background: var(--ink);
+
+            color: var(--white);
+        }
+
+
+        .process-heading {
+            margin-bottom: 50px;
+        }
+
+
+        .process-heading h2 {
+            font-family: 'Anton', sans-serif;
+
+            font-size: clamp(38px, 5vw, 58px);
+
+            font-weight: 400;
+
+            line-height: 1;
+        }
+
+
+        .process-heading p {
+            max-width: 650px;
+
+            margin-top: 15px;
+
+            color: rgba(255, 255, 255, .62);
+        }
+
+
+        /* =========================================================
+           PROCESS GRID
+        ========================================================= */
+
+        .process-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 20px;
+        }
+
+
+        .process-card {
+            position: relative;
+
+            padding: 30px;
+
+            background:
+                rgba(255, 255, 255, .05);
+
+            border:
+                1px solid rgba(255, 255, 255, .10);
+
+            border-radius: 16px;
+
+            transition: .3s ease;
+        }
+
+
+        .process-card:hover {
+            transform: translateY(-6px);
+
+            border-color:
+                rgba(255, 75, 43, .55);
+
+            background:
+                rgba(255, 255, 255, .08);
+        }
+
+
+        .process-number {
+            display: block;
+
+            margin-bottom: 20px;
+
+            color: var(--accent);
+
+            font-family: 'IBM Plex Mono', monospace;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            letter-spacing: 2px;
+        }
+
+
+        .process-card h3 {
+            margin-bottom: 10px;
+
+            font-size: 19px;
+        }
+
+
+        .process-card p {
+            color:
+                rgba(255, 255, 255, .62);
+
+            font-size: 14px;
+
+            line-height: 1.75;
+        }
+
+
+        /* =========================================================
+           SIMPLE CTA
+        ========================================================= */
+
+        .cta-section {
+            padding: 80px 0;
+
+            background:
+                linear-gradient(135deg,
+                    #ff4b2b,
+                    #ff6548);
+        }
+
+
+        .cta-box {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 30px;
+        }
+
+
+        .cta-box h2 {
+            font-family: 'Anton', sans-serif;
+
+            font-size: clamp(38px, 5vw, 58px);
+
+            font-weight: 400;
+
+            line-height: 1;
+        }
+
+
+        .cta-box p {
+            max-width: 600px;
+
+            margin-top: 12px;
+
+            color:
+                rgba(20, 32, 28, .72);
+        }
+
+
+        .cta-button {
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 14px 25px;
+
+            background: var(--ink);
+
+            color: var(--white);
+
+            border-radius: 5px;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            white-space: nowrap;
+
+            transition: .3s ease;
+
+            box-shadow:
+                0 10px 25px rgba(0, 0, 0, .15);
+        }
+
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+
+            background: #000;
+        }
+
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        footer {
+            padding: 60px 0 25px;
+
+            background: #0c1512;
+
+            color: var(--white);
+        }
+
+
+        .footer-grid {
+            display: grid;
+
+            grid-template-columns:
+                1.5fr 1fr 1fr;
+
+            gap: 50px;
+
+            padding-bottom: 50px;
+        }
+
+
+        .footer-brand p {
+            max-width: 420px;
+
+            margin-top: 18px;
+
+            color:
+                rgba(255, 255, 255, .55);
+
+            font-size: 14px;
+        }
+
+
+        footer h4 {
+            margin-bottom: 18px;
+
+            color: var(--accent);
+
+            font-family: 'IBM Plex Mono', monospace;
+
+            font-size: 12px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.5px;
+        }
+
+
+        footer ul {
+            list-style: none;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 9px;
+        }
+
+
+        footer li {
+            color:
+                rgba(255, 255, 255, .55);
+
+            font-size: 14px;
+        }
+
+
+        footer a:hover {
+            color: var(--accent);
+        }
+
+
+        .footer-bottom {
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding-top: 20px;
+
+            border-top:
+                1px solid rgba(255, 255, 255, .10);
+
+            color:
+                rgba(255, 255, 255, .4);
+
+            font-size: 12px;
+        }
+
+
+        /* =========================================================
+           RESPONSIVE TABLET
+        ========================================================= */
+
+        @media (max-width: 900px) {
+
+            .intro-grid {
+                grid-template-columns: 1fr;
+
+                gap: 40px;
+            }
+
+
+            .manpower-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .process-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .cta-box {
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+
+
+            .footer-grid {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+        }
+
+
+        /* =========================================================
+           RESPONSIVE MOBILE
+        ========================================================= */
+
+        @media (max-width: 600px) {
+
+            .manpower-hero {
+                min-height: 520px;
+
+                background-position:
+                    60% center;
+            }
+
+
+            .top-nav {
+                padding: 17px 0;
+            }
+
+
+            .logo {
+                font-size: 17px;
+            }
+
+
+            .logo-mark {
+                width: 32px;
+                height: 32px;
+            }
+
+
+            .home-btn {
+                padding: 9px 14px;
+
+                font-size: 12px;
+            }
+
+
+            .hero-content {
+                padding-top: 80px;
+            }
+
+
+            .hero-content h1 {
+                font-size: 46px;
+            }
+
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+
+            .content-section {
+                padding: 70px 0;
+            }
+
+
+            .intro-grid {
+                margin-bottom: 65px;
+            }
+
+
+            .card-header {
+                padding: 25px 22px;
+            }
+
+
+            .card-title {
+                font-size: 18px;
+            }
+
+
+            .detail-content {
+                padding:
+                    0 22px 25px;
+            }
+
+
+            .process-section {
+                padding: 65px 0;
+            }
+
+
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .cta-section {
+                padding: 60px 0;
+            }
+
+
+            .cta-button {
+                width: 100%;
+            }
+
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+
+                gap: 35px;
+            }
+
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         HERO
+    ========================================================= -->
+
+    <header class="manpower-hero">
+
+
+        <!-- NAVIGATION -->
+
+        <div class="top-nav">
+
+            <div class="wrap nav-inner">
+
+                <a href="index.html" class="logo">
+
+                    <img src="assets/logo-icon.png" alt="Logo Solusi Event Mu" class="logo-mark">
+
+                    Solusi<span>Event</span>Mu
+
+                </a>
+
+
+                <a href="index.html" class="home-btn">
+
+                    ← &nbsp; Kembali ke Home
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- HERO CONTENT -->
+
+        <div class="wrap hero-content">
+
+            <div class="eyebrow">
+
+                Event Manpower
+
+            </div>
+
+
+            <h1>
+
+                Tim yang Tepat,
+                <em>Event Lebih Terarah.</em>
+
+            </h1>
+
+
+            <p class="hero-description">
+
+                Penyediaan tenaga pendukung event yang membantu
+                memastikan kebutuhan operasional acara berjalan
+                dengan lebih terorganisir, profesional, dan sesuai
+                kebutuhan.
+
+            </p>
+
+        </div>
+
+
+    </header>
+
+
+
+    <!-- =========================================================
+         MAIN
+    ========================================================= -->
+
+    <main>
+
+
+        <!-- =====================================================
+             WHAT IS MANPOWER
+        ====================================================== -->
+
+        <section class="content-section">
+
+            <div class="wrap">
+
+
+                <div class="intro-grid">
+
+
+                    <div class="intro-title">
+
+                        <div class="eyebrow">
+
+                            About Manpower
+
+                        </div>
+
+
+                        <h2>
+
+                            Apa itu
+                            <span>Event Manpower?</span>
+
+                        </h2>
+
+                    </div>
+
+
+                    <div class="intro-text">
+
+                        <p>
+
+                            Event Manpower adalah layanan penyediaan
+                            tenaga kerja atau tim pendukung yang
+                            dibutuhkan dalam pelaksanaan sebuah event.
+
+                        </p>
+
+
+                        <p>
+
+                            Tim kami dapat membantu berbagai kebutuhan
+                            operasional acara, mulai dari registrasi,
+                            usher, crew, hospitality, hingga kebutuhan
+                            pendukung lainnya sesuai konsep dan skala
+                            event.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     SERVICES
+                ================================================== -->
+
+                <div class="section-heading">
+
+                    <div class="eyebrow">
+
+                        Our Manpower
+
+                    </div>
+
+
+                    <h2>
+
+                        Tim yang Kami Sediakan
+
+                    </h2>
+
+
+                    <p>
+
+                        Pilih kebutuhan manpower yang sesuai dengan
+                        karakter dan kebutuhan acara Anda.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     MANPOWER CARDS
+                ================================================== -->
+
+                <div class="manpower-grid">
+
+
+                    <!-- 01 -->
+
+                    <article class="manpower-card">
+
+                        <button class="card-header" type="button" aria-expanded="false">
+
+                            <div class="card-left">
+
+                                <span class="card-number">
+
+                                    01
+
+                                </span>
+
+
+                                <h3 class="card-title">
+
+                                    Event Crew
+
+                                </h3>
+
+
+                                <span class="card-line"></span>
+
+                            </div>
+
+
+                            <span class="card-toggle">
+
+                                ↓
+
+                            </span>
+
+                        </button>
+
+
+                        <div class="card-detail">
+
+                            <div class="card-detail-inner">
+
+                                <div class="detail-content">
+
+                                    <p>
+
+                                        Tim pendukung yang membantu
+                                        kebutuhan operasional selama
+                                        persiapan hingga berlangsungnya
+                                        event.
+
+                                    </p>
+
+
+                                    <a href="index.html#contact" class="consult-btn">
+
+                                        Konsultasi Sekarang →
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- 02 -->
+
+                    <article class="manpower-card">
+
+                        <button class="card-header" type="button" aria-expanded="false">
+
+                            <div class="card-left">
+
+                                <span class="card-number">
+
+                                    02
+
+                                </span>
+
+
+                                <h3 class="card-title">
+
+                                    Registration & Usher
+
+                                </h3>
+
+
+                                <span class="card-line"></span>
+
+                            </div>
+
+
+                            <span class="card-toggle">
+
+                                ↓
+
+                            </span>
+
+                        </button>
+
+
+                        <div class="card-detail">
+
+                            <div class="card-detail-inner">
+
+                                <div class="detail-content">
+
+                                    <p>
+
+                                        Tim yang membantu proses
+                                        registrasi, penyambutan,
+                                        pengarahan, dan pendampingan
+                                        peserta selama acara.
+
+                                    </p>
+
+
+                                    <a href="index.html#contact" class="consult-btn">
+
+                                        Konsultasi Sekarang →
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- 03 -->
+
+                    <article class="manpower-card">
+
+                        <button class="card-header" type="button" aria-expanded="false">
+
+                            <div class="card-left">
+
+                                <span class="card-number">
+
+                                    03
+
+                                </span>
+
+
+                                <h3 class="card-title">
+
+                                    Hospitality Team
+
+                                </h3>
+
+
+                                <span class="card-line"></span>
+
+                            </div>
+
+
+                            <span class="card-toggle">
+
+                                ↓
+
+                            </span>
+
+                        </button>
+
+
+                        <div class="card-detail">
+
+                            <div class="card-detail-inner">
+
+                                <div class="detail-content">
+
+                                    <p>
+
+                                        Tim hospitality yang membantu
+                                        memberikan pelayanan dan
+                                        pengalaman yang baik kepada
+                                        tamu, peserta, maupun
+                                        undangan.
+
+                                    </p>
+
+
+                                    <a href="index.html#contact" class="consult-btn">
+
+                                        Konsultasi Sekarang →
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- 04 -->
+
+                    <article class="manpower-card">
+
+                        <button class="card-header" type="button" aria-expanded="false">
+
+                            <div class="card-left">
+
+                                <span class="card-number">
+
+                                    04
+
+                                </span>
+
+
+                                <h3 class="card-title">
+
+                                    Supporting Team
+
+                                </h3>
+
+
+                                <span class="card-line"></span>
+
+                            </div>
+
+
+                            <span class="card-toggle">
+
+                                ↓
+
+                            </span>
+
+                        </button>
+
+
+                        <div class="card-detail">
+
+                            <div class="card-detail-inner">
+
+                                <div class="detail-content">
+
+                                    <p>
+
+                                        Tenaga pendukung lainnya yang
+                                        dapat disesuaikan dengan
+                                        kebutuhan khusus dan skala
+                                        event.
+
+                                    </p>
+
+
+                                    <a href="index.html#contact" class="consult-btn">
+
+                                        Konsultasi Sekarang →
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             PROCESS
+        ====================================================== -->
+
+        <section class="process-section">
+
+            <div class="wrap">
+
+
+                <div class="process-heading">
+
+                    <div class="eyebrow">
+
+                        Our Process
+
+                    </div>
+
+
+                    <h2>
+
+                        Alur Kerja Kami
+
+                    </h2>
+
+
+                    <p>
+
+                        Kami menyesuaikan kebutuhan manpower dengan
+                        karakter, jumlah peserta, serta skala event.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="process-grid">
+
+
+                    <!-- 01 -->
+
+                    <div class="process-card">
+
+                        <span class="process-number">
+
+                            01
+
+                        </span>
+
+
+                        <h3>
+
+                            Consultation
+
+                        </h3>
+
+
+                        <p>
+
+                            Client menyampaikan jenis event,
+                            kebutuhan tenaga, jumlah peserta,
+                            dan waktu pelaksanaan.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- 02 -->
+
+                    <div class="process-card">
+
+                        <span class="process-number">
+
+                            02
+
+                        </span>
+
+
+                        <h3>
+
+                            Needs Analysis
+
+                        </h3>
+
+
+                        <p>
+
+                            Kami mempelajari kebutuhan dan menentukan
+                            jenis serta jumlah manpower yang sesuai.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- 03 -->
+
+                    <div class="process-card">
+
+                        <span class="process-number">
+
+                            03
+
+                        </span>
+
+
+                        <h3>
+
+                            Team Preparation
+
+                        </h3>
+
+
+                        <p>
+
+                            Tim disiapkan dan diberikan arahan sesuai
+                            dengan kebutuhan serta tugas masing-masing.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- 04 -->
+
+                    <div class="process-card">
+
+                        <span class="process-number">
+
+                            04
+
+                        </span>
+
+
+                        <h3>
+
+                            Event Support
+
+                        </h3>
+
+
+                        <p>
+
+                            Tim menjalankan tugas dan membantu
+                            kebutuhan operasional selama event
+                            berlangsung.
+
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             CTA
+        ====================================================== -->
+
+        <section class="cta-section" id="contact">
+
+            <div class="wrap">
+
+                <div class="cta-box">
+
+
+                    <div>
+
+                        <h2>
+
+                            Butuh Tim untuk Event Anda?
+
+                        </h2>
+
+
+                        <p>
+
+                            Ceritakan kebutuhan event Anda kepada
+                            kami. Kami akan membantu menyesuaikan
+                            manpower yang sesuai dengan kebutuhan
+                            acara.
+
+                        </p>
+
+                    </div>
+
+
+                    <a href="index.html#contact" class="cta-button">
+
+                        Konsultasi Sekarang →
+
+                    </a>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================= -->
+
+    <footer>
+
+        <div class="wrap">
+
+
+            <div class="footer-grid">
+
+
+                <!-- BRAND -->
+
+                <div class="footer-brand">
+
+                    <div class="logo">
+
+                        <img src="assets/logo-icon.png" alt="Logo Solusi Event Mu" class="logo-mark">
+
+                        Solusi<span>Event</span>Mu
+
+                    </div>
+
+
+                    <p>
+
+                        Partner untuk membantu client mewujudkan
+                        event yang terencana, profesional, kreatif,
+                        dan berkesan.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- NAVIGATION -->
+
+                <div>
+
+                    <h4>
+
+                        Navigation
+
+                    </h4>
+
+
+                    <ul>
+
+                        <li>
+                            <a href="index.html#hero">
+                                Home
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="index.html#about">
+                                About
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="index.html#services">
+                                Services
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="index.html#portfolio">
+                                Portfolio
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="index.html#contact">
+                                Contact
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+
+                <!-- SERVICES -->
+
+                <div>
+
+                    <h4>
+
+                        Services
+
+                    </h4>
+
+
+                    <ul>
+
+                        <li>
+                            <a href="licensing.html">
+                                Land & Event Licensing
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="products.html">
+                                Event Products
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="concepts.html">
+                                Event Concepts & Management
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="manpower.html">
+                                Event Manpower
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- FOOTER BOTTOM -->
+
+            <div class="footer-bottom">
+
+                <span>
+
+                    © 2026 Solusi Event Mu. All Rights Reserved.
+
+                </span>
+
+
+                <span>
+
+                    Dari Ide Menjadi Momen Berarti.
+
+                </span>
+
+            </div>
+
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+    ========================================================= -->
+
+    <script>
+
+        /* =========================================================
+           MANPOWER CARD ACCORDION
+        ========================================================= */
+
+        const manpowerCards =
+            document.querySelectorAll('.manpower-card');
+
+
+        manpowerCards.forEach(card => {
+
+            const button =
+                card.querySelector('.card-header');
+
+
+            button.addEventListener('click', () => {
+
+                const isActive =
+                    card.classList.contains('active');
+
+
+                /* Tutup card lainnya */
+
+                manpowerCards.forEach(otherCard => {
+
+                    otherCard.classList.remove('active');
+
+                    const otherButton =
+                        otherCard.querySelector('.card-header');
+
+                    otherButton.setAttribute(
+                        'aria-expanded',
+                        'false'
+                    );
+
+                });
+
+
+                /* Buka card yang dipilih */
+
+                if (!isActive) {
+
+                    card.classList.add('active');
+
+                    button.setAttribute(
+                        'aria-expanded',
+                        'true'
+                    );
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>
