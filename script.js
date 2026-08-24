@@ -5,6 +5,8 @@
     nav.classList.toggle('scrolled', window.scrollY > 40);
   });
 
+
+
   // MOBILE MENU
   const hamburger = document.getElementById('hamburger');
   const navLinks = document.getElementById('navLinks');
@@ -264,19 +266,57 @@
   let testiTimer = setInterval(() => goTo((current + 1) % slides.length), 6000);
   navWrap.addEventListener('click', () => { clearInterval(testiTimer); testiTimer = setInterval(() => goTo((current + 1) % slides.length), 6000); });
 
-  // FAQ ACCORDION
-  document.querySelectorAll('.faq-item').forEach(item => {
-    const q = item.querySelector('.faq-q');
-    const a = item.querySelector('.faq-a');
-    q.addEventListener('click', () => {
-      const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(o => { o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null; });
-      if (!isOpen) { item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+  /* ============================================================
+     FAQ ACCORDION
+  ============================================================ */
+
+  const faqItems = document.querySelectorAll(".faq-item");
+
+  faqItems.forEach((item) => {
+
+    const question = item.querySelector(".faq-q");
+
+    question.addEventListener("click", () => {
+
+      const isActive = item.classList.contains("active");
+
+
+      /* Tutup semua FAQ lainnya */
+
+      faqItems.forEach((faq) => {
+        faq.classList.remove("active");
+
+        const icon = faq.querySelector(".faq-icon");
+
+        if (icon) {
+          icon.textContent = "+";
+        }
+      });
+
+
+      /* Jika sebelumnya belum aktif → buka */
+
+      if (!isActive) {
+
+        item.classList.add("active");
+
+        const icon = item.querySelector(".faq-icon");
+
+        if (icon) {
+          icon.textContent = "−";
+        }
+
+      }
+
     });
+
   });
 
-  // CONTACT FORM -> WHATSAPP
+
+  // WhatsApp admin number — SAMA seperti yang sudah dipakai di website (jangan diganti)
   const WA_NUMBER = '628XXXXXXXXXX'; // TODO: ganti dengan nomor WhatsApp admin asli
+
+  // CONTACT FORM -> WHATSAPP
   document.getElementById('consultForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const val = id => document.getElementById(id).value.trim() || '-';
@@ -295,4 +335,104 @@ Estimasi Budget: ${val('f-budget')}
 Kebutuhan: ${val('f-msg')}`;
     window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
   });
+
+
+  /* ============================================================
+     SERVICES — EVENT PRODUCTS DATA
+     Diambil dari file SADONYO-ADO.pdf (nama, kategori, harga,
+     dan foto produk asli — path gambar di assets/).
+     Tambah/ubah produk cukup edit array ini.
+  ============================================================ */
+  const eventProductsData = [
+    {
+      tag: 'LED Screen',
+      name: 'LED Screen P2',
+      price: 'Rp 500.000/m² · Min. Order Rp 4.000.000',
+      img: 'assets/product_led_p2.png'
+    },
+    {
+      tag: 'LED Screen',
+      name: 'LED Screen P3',
+      price: 'Rp 400.000/m² · Min. Order Rp 3.000.000',
+      img: 'assets/product_led_p3.png'
+    },
+    {
+      tag: 'Tenda',
+      name: 'Tenda Sarnafil 3x3',
+      price: 'Rp 500.000/unit · Min. Order 2 unit',
+      img: 'assets/product_tenda.png'
+    },
+    {
+      tag: 'Audio',
+      name: 'Sound System',
+      price: 'Rp 3.500.000/hari/lokasi',
+      img: 'assets/product_soundsystem.png'
+    },
+    {
+      tag: 'Power & Utilitas',
+      name: 'Silent Genset 30KVA',
+      price: 'Rp 1.500.000/8 jam',
+      img: 'assets/product_genset.png'
+    },
+    {
+      tag: 'Pendingin',
+      name: 'Misty Fan',
+      price: 'Rp 250.000/unit · Min. Order 2 unit',
+      img: 'assets/product_mistyfan.png'
+    }
+  ];
+
+  const productGrid = document.getElementById('productGrid');
+  if (productGrid) {
+    eventProductsData.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <div class="product-card-image">
+          <img src="${p.img}" alt="${p.name} — Event Products Solusi Event Mu" loading="lazy">
+        </div>
+        <div class="product-card-body">
+          <span class="product-card-tag">${p.tag}</span>
+          <h4>${p.name}</h4>
+          <div class="product-card-price">${p.price}</div>
+        </div>`;
+      productGrid.appendChild(card);
+    });
+  }
+
+  /* ============================================================
+     SERVICES — SMOOTH SCROLL KE DETAIL LAYANAN
+     Tombol "Lihat Detail / Lihat Produk / Lihat Konsep" pada
+     service card akan smooth-scroll ke section detail terkait,
+     dengan offset agar tidak tertutup navbar sticky.
+  ============================================================ */
+  document.querySelectorAll('[data-scroll-target]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const targetSel = link.getAttribute('data-scroll-target');
+      const target = document.querySelector(targetSel);
+      if (!target) return;
+      e.preventDefault();
+      const navH = nav ? nav.offsetHeight : 0;
+      const top = target.getBoundingClientRect().top + window.pageYOffset - (navH + 20);
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+
+  /* ============================================================
+     SERVICES — CTA WHATSAPP DINAMIS PER LAYANAN
+     Setiap tombol .svc-cta pada area Service Details mengirim
+     pesan WhatsApp yang berbeda sesuai layanan yang dipilih,
+     menggunakan nomor WA_NUMBER yang sama dengan form konsultasi.
+  ============================================================ */
+  document.querySelectorAll('.svc-cta').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const serviceName = btn.getAttribute('data-service-name') || 'layanan Solusi Event Mu';
+      const msg = `Halo Solusi Event Mu, saya ingin berkonsultasi mengenai layanan ${serviceName}.`;
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+  });
+
+
 })();
+
+
