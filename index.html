@@ -18,7 +18,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
@@ -31,7 +31,7 @@
   <!-- NAVBAR -->
   <header id="navbar">
     <div class="wrap">
-      <a href="#hero" class="logo"><img src="./logo-icon.png" alt="Logo Solusi Event Mu"
+      <a href="#hero" class="logo"><img src="assets/logo-icon.png" alt="Logo Solusi Event Mu"
           class="logo-mark">Solusi<span>Event</span>Mu</a>
       <nav class="nav-links" id="navLinks">
         <a href="#hero">Home</a>
@@ -108,7 +108,7 @@
         </div>
 
         <div class="hero-tag">
-          <b>150+</b> Event terselenggara
+          <b>30+</b> Event terselenggara
         </div>
 
       </div>
@@ -131,21 +131,145 @@
      (ada 2 set — diduplikasi supaya marquee terlihat menyambung).
 ============================================================ -->
   <!-- STATS / TRUST -->
+  <!-- ============================================================
+   SECTION: STATS + CLIENT LOGOS
+============================================================ -->
   <section id="stats">
-    <div class="wrap">
-      <div class="eyebrow" style="color:var(--gold)">Dipercaya Client</div>
-      <h2>Dipercaya untuk Menciptakan Momen yang Berkesan</h2>
+
+    <!-- =========================
+       STATS
+  ========================== -->
+    <div class="wrap stats-header">
+
+      <div class="eyebrow" style="color:var(--gold)">
+        Dipercaya Client
+      </div>
+
+      <h2>
+        Dipercaya untuk Menciptakan
+        <br>
+        Momen yang Berkesan
+      </h2>
+
     </div>
+
+
+    <!-- =========================
+       STATISTICS MARQUEE
+  ========================== -->
     <div class="marquee-track" id="marquee">
-      <div class="stat-item"><b>50+</b><span>Event Terselenggara</span></div>
-      <div class="stat-item"><b>30+</b><span>Client Terpercaya</span></div>
-      <div class="stat-item"><b>10+</b><span>Jenis Event</span></div>
-      <div class="stat-item"><b>5+</b><span>Tahun Pengalaman</span></div>
-      <div class="stat-item"><b>50+</b><span>Event Terselenggara</span></div>
-      <div class="stat-item"><b>30+</b><span>Client Terpercaya</span></div>
-      <div class="stat-item"><b>10+</b><span>Jenis Event</span></div>
-      <div class="stat-item"><b>5+</b><span>Tahun Pengalaman</span></div>
+
+      <div class="stat-item">
+        <b>30+</b>
+        <span>Event Terselenggara</span>
+      </div>
+
+      <div class="stat-item">
+        <b>30+</b>
+        <span>Client Terpercaya</span>
+      </div>
+
+      <div class="stat-item">
+        <b>10+</b>
+        <span>Jenis Event</span>
+      </div>
+
+      <div class="stat-item">
+        <b>2+</b>
+        <span>Tahun Pengalaman</span>
+      </div>
+
+      <!-- DUPLIKASI UNTUK MARQUEE -->
+      <div class="stat-item">
+        <b>30+</b>
+        <span>Event Terselenggara</span>
+      </div>
+
+      <div class="stat-item">
+        <b>30+</b>
+        <span>Client Terpercaya</span>
+      </div>
+
+      <div class="stat-item">
+        <b>10+</b>
+        <span>Jenis Event</span>
+      </div>
+
+      <div class="stat-item">
+        <b>2+</b>
+        <span>Tahun Pengalaman</span>
+      </div>
+
     </div>
+
+
+    <!-- =========================
+       CLIENT LOGOS
+  ========================== -->
+    <!-- =========================
+       CLIENT LOGOS
+  ========================== -->
+    <div class="wrap client-section">
+
+      <div class="client-heading reveal">
+
+        <span class="client-line"></span>
+
+        <div>
+          <div class="eyebrow">
+            Our Clients
+          </div>
+
+          <h3>
+            Dipercaya oleh berbagai partner
+          </h3>
+        </div>
+
+        <span class="client-line"></span>
+
+      </div>
+
+
+      <!-- LOGO CLIENT -->
+      <div class="client-logo-track">
+
+        <div class="client-logo">
+
+          <img src="assets/clients/sidomuncul-badge.png" alt="Sido Muncul">
+
+        </div>
+
+
+        <div class="client-logo">
+
+          <img src="assets/clients/kormi-badge.png" alt="KORMI Kota Bekasi">
+
+        </div>
+
+
+        <div class="client-logo">
+
+          <img src="assets/clients/transportasi-badge.png" alt="Badan Kebijakan Transportasi">
+
+        </div>
+
+
+        <div class="client-logo">
+
+          <img src="assets/clients/kemenhub-badge.png" alt="Kementerian Perhubungan Republik Indonesia">
+
+        </div>
+
+      </div>
+
+
+      <p class="client-caption">
+        Partner &amp; client yang telah mempercayakan
+        kebutuhan event kepada Solusi Event Mu.
+      </p>
+
+    </div>
+
   </section>
 
   <!-- ============================================================
@@ -154,110 +278,335 @@
      Ganti 2 foto di .about-photos, teks di .about-copy.
 ============================================================ -->
   <!-- ABOUT -->
+  <!-- ABOUT -->
   <section id="about" class="section-pad">
+
     <div class="wrap about-grid">
+
+      <!-- FOTO ABOUT -->
       <div class="about-photos reveal">
-        <img class="p1" src="https://picsum.photos/seed/eventteam/700/900"
-          alt="Tim Solusi Event Mu bekerja mempersiapkan acara — foto placeholder">
-        <img class="p2" src="https://picsum.photos/seed/eventcrowd/500/500"
-          alt="Suasana crowd dalam sebuah event — foto placeholder">
+
+        <!-- Frame dekoratif -->
+        <span class="about-frame-line"></span>
+
+        <!-- Foto utama -->
+        <img class="p1" src="assets/home4.png" alt="Solusi Event Mu">
+
+        <!-- Label -->
+        <span class="about-visual-label">
+          Solusi Event Mu
+        </span>
+
       </div>
+
+
+      <!-- TEXT ABOUT -->
       <div class="about-copy reveal">
-        <div class="eyebrow">Tentang Kami</div>
-        <h2>Lebih dari Sekadar Event Organizer</h2>
-        <p class="sub">Solusi Event Mu hadir sebagai partner dalam merancang, mempersiapkan, dan menyelenggarakan
-          berbagai kebutuhan acara. Kami membantu client mengubah ide menjadi event yang terencana, profesional,
-          kreatif, dan berkesan.</p>
-        <div class="values">
-          <div class="value"><b>01</b>
-            <h3>Professional</h3>
-            <p>Event ditangani dengan perencanaan yang terstruktur.</p>
-          </div>
-          <div class="value"><b>02</b>
-            <h3>Creative</h3>
-            <p>Konsep event disesuaikan dengan karakter dan tujuan client.</p>
-          </div>
-          <div class="value"><b>03</b>
-            <h3>Reliable</h3>
-            <p>Kami berkomitmen memastikan event berjalan sesuai rencana.</p>
-          </div>
+
+        <div class="eyebrow">
+          Tentang Kami
         </div>
+
+        <h2>
+          Lebih dari Sekadar Event Organizer
+        </h2>
+
+        <p class="sub">
+          Solusi Event Mu hadir sebagai partner dalam merancang,
+          mempersiapkan, dan menyelenggarakan berbagai kebutuhan acara.
+          Kami membantu client mengubah ide menjadi event yang terencana,
+          profesional, kreatif, dan berkesan.
+        </p>
+
+        <div class="values">
+
+          <div class="value">
+            <b>01</b>
+            <h3>Professional</h3>
+            <p>
+              Event ditangani dengan perencanaan yang terstruktur.
+            </p>
+          </div>
+
+          <div class="value">
+            <b>02</b>
+            <h3>Creative</h3>
+            <p>
+              Konsep event disesuaikan dengan karakter dan tujuan client.
+            </p>
+          </div>
+
+          <div class="value">
+            <b>03</b>
+            <h3>Reliable</h3>
+            <p>
+              Kami berkomitmen memastikan event berjalan sesuai rencana.
+            </p>
+          </div>
+
+        </div>
+
       </div>
+
     </div>
+
   </section>
 
   <div class="perf"></div>
 
   <!-- ============================================================
-     SECTION: SERVICES
-     8 kartu layanan. Tambah/kurangi dengan menyalin 1 blok
-     .service-card, nomor otomatis lanjut manual (svc-num).
+     SECTION: SERVICES (UPDATED)
+     4 kategori layanan utama Solusi Event Mu:
+     Land & Event Licensing / Event Products / Event Concepts &
+     Management / Event Manpower.
+     Data produk Event Products diambil dari file SADONYO-ADO.pdf
+     (lihat js/script.js -> eventProductsData).
 ============================================================ -->
   <!-- SERVICES -->
   <section id="services" class="section-pad">
+
     <div class="wrap">
+
       <div class="services-head reveal">
-        <div>
-          <div class="eyebrow">Layanan Kami</div>
-          <h2>Apa yang Bisa<br>Kami Bantu?</h2>
+
+        <div class="services-title">
+
+          <div class="eyebrow">
+            Layanan Kami
+          </div>
+
+          <h2>
+            Services
+          </h2>
+
+          <p class="sub">
+            Everything you need to build a better event —
+            solusi lengkap untuk kebutuhan acara Anda,
+            dari perizinan tempat, perlengkapan, konsep,
+            hingga tenaga pelaksana.
+          </p>
+
         </div>
-        <p class="sub">Dari acara sederhana hingga event berskala besar, kami membantu menyiapkan berbagai kebutuhan
-          acara.</p>
+
       </div>
+
     </div>
+
+
     <div class="wrap">
+
       <div class="service-grid reveal">
-        <div class="service-card"><span class="svc-num">01</span>
-          <div>
-            <h3>Event Organizer</h3>
-            <p>Perencanaan dan pengelolaan event secara menyeluruh.</p>
+
+
+        <!-- =========================================
+           SERVICE 01
+           LAND & EVENT LICENSING
+      ========================================== -->
+
+        <article class="service-card" data-service="licensing">
+
+          <div class="service-image">
+
+            <img src="assets/surat .png" alt="Ilustrasi dokumen perizinan event">
+
           </div>
-        </div>
-        <div class="service-card"><span class="svc-num">02</span>
-          <div>
-            <h3>Wedding</h3>
-            <p>Membantu mempersiapkan acara pernikahan sesuai konsep dan kebutuhan.</p>
+
+
+          <div class="service-content">
+
+            <span class="service-number">
+              01
+            </span>
+
+            <h3 class="service-title">
+              Land &amp; Event<br>
+              Licensing
+            </h3>
+
+            <p class="service-description">
+              Layanan pengurusan perizinan dan kebutuhan
+              penggunaan lahan atau tempat untuk mendukung
+              kelancaran penyelenggaraan event.
+            </p>
+
+            <a href="licensing.html" class="service-link">
+
+              Lihat Detail
+
+              <span class="arrow">
+                →
+              </span>
+
+            </a>
+
           </div>
-        </div>
-        <div class="service-card"><span class="svc-num">03</span>
-          <div>
-            <h3>Corporate Event</h3>
-            <p>Gathering, anniversary, launching, meeting, dan acara perusahaan.</p>
+
+        </article>
+
+
+
+        <!-- =========================================
+           SERVICE 02
+           EVENT PRODUCTS
+      ========================================== -->
+
+        <article class="service-card" data-service="products">
+
+          <div class="service-image">
+
+            <img src="assets/produkk.png" alt="Produk dan perlengkapan event">
+
           </div>
-        </div>
-        <div class="service-card"><span class="svc-num">04</span>
-          <div>
-            <h3>Seminar &amp; Workshop</h3>
-            <p>Seminar, workshop, training, dan conference.</p>
+
+
+          <div class="service-content">
+
+            <span class="service-number">
+              02
+            </span>
+
+            <h3 class="service-title">
+              Event Products
+            </h3>
+
+            <p class="service-description">
+              Berbagai produk dan perlengkapan yang dapat
+              mendukung kebutuhan event, mulai dari dekorasi
+              hingga perlengkapan acara.
+            </p>
+
+            <a href="products.html" class="service-link">
+
+              Lihat Produk
+
+              <span class="arrow">
+                →
+              </span>
+
+            </a>
+
           </div>
-        </div>
-        <div class="service-card"><span class="svc-num">05</span>
-          <div>
-            <h3>Gathering &amp; Outbound</h3>
-            <p>Kegiatan kebersamaan dan team building.</p>
+
+        </article>
+
+
+
+        <!-- =========================================
+           SERVICE 03
+           EVENT CONCEPTS & MANAGEMENT
+      ========================================== -->
+
+        <article class="service-card" data-service="concept">
+
+          <div class="service-image">
+
+            <img src="assets/Event .png" alt="Konsep dan perencanaan event">
+
           </div>
-        </div>
-        <div class="service-card"><span class="svc-num">06</span>
-          <div>
-            <h3>Festival &amp; Exhibition</h3>
-            <p>Festival, exhibition, bazaar, dan public event.</p>
+
+
+          <div class="service-content">
+
+            <span class="service-number">
+              03
+            </span>
+
+            <h3 class="service-title">
+              Event Concepts<br>
+              &amp; Management
+            </h3>
+
+            <p class="service-description">
+              Konsep dan perencanaan event yang dirancang
+              sesuai tujuan, karakter, dan kebutuhan acara Anda.
+            </p>
+
+            <a href="concepts.html" class="service-link">
+
+              Lihat Konsep
+
+              <span class="arrow">
+                →
+              </span>
+
+            </a>
+
           </div>
-        </div>
-        <div class="service-card"><span class="svc-num">07</span>
-          <div>
-            <h3>Event Decoration</h3>
-            <p>Dekorasi venue sesuai konsep acara.</p>
+
+        </article>
+
+
+
+        <!-- =========================================
+           SERVICE 04
+           EVENT MANPOWER
+      ========================================== -->
+
+        <article class="service-card" data-service="manpower">
+
+          <div class="service-image">
+
+            <img src="assets/power.png" alt="Tenaga pendukung profesional event">
+
           </div>
-        </div>
-        <div class="service-card"><span class="svc-num">08</span>
-          <div>
-            <h3>Sound &amp; Multimedia</h3>
-            <p>Sound system, lighting, stage, dan kebutuhan teknis lainnya.</p>
+
+
+          <div class="service-content">
+
+            <span class="service-number">
+              04
+            </span>
+
+            <h3 class="service-title">
+              Event Manpower
+            </h3>
+
+            <p class="service-description">
+              Penyediaan tenaga pendukung profesional untuk
+              membantu kebutuhan operasional dan kelancaran
+              pelaksanaan acara.
+            </p>
+
+            <a href="manpower.html" class="service-link">
+
+              Lihat Detail
+
+              <span class="arrow">
+                →
+              </span>
+
+            </a>
+
           </div>
-        </div>
+
+        </article>
+
       </div>
+
+
+      <p class="services-ecosystem reveal">
+
+        Empat layanan ini merupakan satu ekosistem —
+
+        <b>
+          One Stop Event Solution
+        </b>
+
+        bersama Solusi Event Mu,
+        dari persiapan sampai pelaksanaan.
+
+      </p>
+
     </div>
+
   </section>
+
+  <!-- ============================================================
+     SECTION: SERVICE DETAILS
+     Area detail untuk masing-masing dari 4 layanan utama.
+     Diberi id agar bisa dituju via smooth-scroll dari Services.
+============================================================ -->
+
 
   <!-- ============================================================
      SECTION: WHY CHOOSE US
@@ -296,12 +645,6 @@
           </div>
           <div class="why-item"><b>05</b>
             <div>
-              <h3>Detail Oriented</h3>
-              <p>Setiap detail diperhatikan sejak persiapan hingga event selesai.</p>
-            </div>
-          </div>
-          <div class="why-item"><b>06</b>
-            <div>
               <h3>Client Focused</h3>
               <p>Kebutuhan client menjadi prioritas dalam setiap proses.</p>
             </div>
@@ -309,9 +652,13 @@
         </div>
       </div>
       <div class="why-visual reveal">
-        <img src="https://picsum.photos/seed/eventwedding/700/900"
-          alt="Dekorasi dan persiapan acara pernikahan — foto placeholder">
+        <div class="why-visual-inner">
+          <img src="assets/Tentang.png" alt="Dekorasi dan persiapan acara pernikahan — foto placeholder">
+        </div>
+        <span class="why-visual-label">Trusted Event Partner</span>
       </div>
+    </div>
+
     </div>
   </section>
 
@@ -364,45 +711,6 @@
       </div>
     </div>
   </div>
-
-  <!-- ============================================================
-     SECTION: CASE STUDY (Behind The Event)
-     1 studi kasus unggulan: Challenge / Concept / Execution / Result.
-============================================================ -->
-  <!-- CASE STUDY -->
-  <section id="casestudy" class="section-pad">
-    <div class="wrap">
-      <div class="reveal">
-        <div class="eyebrow">Behind The Event</div>
-        <h2>Behind The Event</h2>
-      </div>
-      <div class="case-wrap reveal" style="margin-top:40px;">
-        <div class="case-media"><img src="https://picsum.photos/seed/casestudylaunch/1400/700"
-            alt="Dokumentasi product launching skala besar — foto placeholder"></div>
-        <div class="case-steps">
-          <div class="case-step">
-            <div class="eyebrow">Challenge</div>
-            <p>Client membutuhkan product launching berskala besar dengan waktu persiapan terbatas dan koordinasi banyak
-              vendor.</p>
-          </div>
-          <div class="case-step">
-            <div class="eyebrow">Concept</div>
-            <p>Kami menyusun konsep panggung modern dengan alur acara yang padat namun tetap imersif bagi audiens.</p>
-          </div>
-          <div class="case-step">
-            <div class="eyebrow">Execution</div>
-            <p>Tim mengelola vendor, dekorasi, multimedia, dan rundown secara terkoordinasi hingga hari-H.</p>
-          </div>
-          <div class="case-step">
-            <div class="eyebrow">Result</div>
-            <p>Acara berjalan sesuai rencana dengan respons positif dari peserta dan pihak client.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="perf on-dim"></div>
 
   <!-- ============================================================
      SECTION: PACKAGES
@@ -530,7 +838,7 @@
             dan responsif.</q>
           <div class="testi-person">
             <img src="https://picsum.photos/seed/testi1/100/100" alt="">
-            <div><b>Amelia Putri</b>Client — Wedding</div>
+            <div><b>Abdul Azis</b>Desainer vision Indonesia</div>
           </div>
         </div>
         <div class="testi-slide">
@@ -559,65 +867,180 @@
      Accordion tanya-jawab. Tambah pertanyaan dengan menyalin
      1 blok .faq-item.
 ============================================================ -->
-  <!-- FAQ -->
+  <!-- ============================================================
+     SECTION: FAQ
+============================================================ -->
   <section id="faq" class="section-pad">
-    <div class="wrap" style="max-width:820px;">
-      <div class="reveal">
+
+    <div class="wrap faq-container">
+
+      <!-- HEADER FAQ -->
+      <div class="faq-header reveal">
+
         <div class="eyebrow">FAQ</div>
+
         <h2>Pertanyaan yang Sering Diajukan</h2>
+
+        <p class="faq-intro">
+          Beberapa pertanyaan yang sering ditanyakan mengenai layanan
+          dan proses kerja Solusi Event Mu.
+        </p>
+
       </div>
-      <div style="margin-top:40px;" id="faqList">
+
+
+      <!-- FAQ LIST -->
+      <div class="faq-list" id="faqList">
+
+        <!-- FAQ 01 -->
         <div class="faq-item">
-          <button class="faq-q">Apakah bisa request konsep sendiri?<span class="faq-icon">+</span></button>
+
+          <button class="faq-q" type="button">
+            <span>Apakah bisa request konsep sendiri?</span>
+            <span class="faq-icon">+</span>
+          </button>
+
           <div class="faq-a">
-            <p>Bisa. Kami terbuka untuk mendiskusikan dan menyesuaikan konsep sesuai keinginan client.</p>
+            <p>
+              Bisa. Kami terbuka untuk mendiskusikan dan menyesuaikan
+              konsep sesuai keinginan dan kebutuhan client.
+            </p>
           </div>
+
         </div>
+
+
+        <!-- FAQ 02 -->
         <div class="faq-item">
-          <button class="faq-q">Apakah melayani event di luar kota?<span class="faq-icon">+</span></button>
+
+          <button class="faq-q" type="button">
+            <span>Apakah melayani event di luar kota?</span>
+            <span class="faq-icon">+</span>
+          </button>
+
           <div class="faq-a">
-            <p>Kami melayani event di berbagai lokasi sesuai kesepakatan dan kebutuhan client.</p>
+            <p>
+              Kami melayani event di berbagai lokasi sesuai kesepakatan
+              dan kebutuhan client.
+            </p>
           </div>
+
         </div>
+
+
+        <!-- FAQ 03 -->
         <div class="faq-item">
-          <button class="faq-q">Apakah bisa konsultasi terlebih dahulu?<span class="faq-icon">+</span></button>
+
+          <button class="faq-q" type="button">
+            <span>Apakah bisa konsultasi terlebih dahulu?</span>
+            <span class="faq-icon">+</span>
+          </button>
+
           <div class="faq-a">
-            <p>Tentu, konsultasi awal tidak dikenakan biaya dan dapat dilakukan melalui WhatsApp.</p>
+            <p>
+              Tentu. Konsultasi awal dapat dilakukan untuk memahami
+              kebutuhan, konsep, lokasi, dan skala event.
+            </p>
           </div>
+
         </div>
+
+
+        <!-- FAQ 04 -->
         <div class="faq-item">
-          <button class="faq-q">Apakah ada paket untuk event kecil?<span class="faq-icon">+</span></button>
+
+          <button class="faq-q" type="button">
+            <span>Apakah ada paket untuk event kecil?</span>
+            <span class="faq-icon">+</span>
+          </button>
+
           <div class="faq-a">
-            <p>Ada, paket Basic kami dirancang khusus untuk event dengan skala sederhana.</p>
+            <p>
+              Ada. Paket dapat disesuaikan dengan skala, kebutuhan,
+              konsep, dan budget event.
+            </p>
           </div>
+
         </div>
+
+
+        <!-- FAQ 05 -->
         <div class="faq-item">
-          <button class="faq-q">Bagaimana sistem pembayaran?<span class="faq-icon">+</span></button>
+
+          <button class="faq-q" type="button">
+            <span>Bagaimana sistem pembayaran?</span>
+            <span class="faq-icon">+</span>
+          </button>
+
           <div class="faq-a">
-            <p>Sistem pembayaran akan dijelaskan setelah konsep dan estimasi kebutuhan disepakati bersama.</p>
+            <p>
+              Sistem pembayaran akan dijelaskan setelah konsep dan
+              estimasi kebutuhan event disepakati bersama.
+            </p>
           </div>
+
         </div>
+
+
+        <!-- FAQ 06 -->
         <div class="faq-item">
-          <button class="faq-q">Berapa lama persiapan event?<span class="faq-icon">+</span></button>
+
+          <button class="faq-q" type="button">
+            <span>Berapa lama persiapan event?</span>
+            <span class="faq-icon">+</span>
+          </button>
+
           <div class="faq-a">
-            <p>Durasi persiapan bervariasi tergantung skala dan kompleksitas event.</p>
+            <p>
+              Durasi persiapan bervariasi tergantung skala,
+              kompleksitas, dan kebutuhan event.
+            </p>
           </div>
+
         </div>
+
+
+        <!-- FAQ 07 -->
         <div class="faq-item">
-          <button class="faq-q">Apakah Solusi Event Mu menyediakan vendor?<span class="faq-icon">+</span></button>
+
+          <button class="faq-q" type="button">
+            <span>Apakah Solusi Event Mu menyediakan vendor?</span>
+            <span class="faq-icon">+</span>
+          </button>
+
           <div class="faq-a">
-            <p>Kami membantu koordinasi dan manajemen vendor sesuai kebutuhan acara.</p>
+            <p>
+              Kami dapat membantu koordinasi dan manajemen vendor
+              sesuai kebutuhan acara.
+            </p>
           </div>
+
         </div>
+
+
+        <!-- FAQ 08 -->
         <div class="faq-item">
-          <button class="faq-q">Bagaimana cara melakukan booking?<span class="faq-icon">+</span></button>
+
+          <button class="faq-q" type="button">
+            <span>Bagaimana cara melakukan booking?</span>
+            <span class="faq-icon">+</span>
+          </button>
+
           <div class="faq-a">
-            <p>Isi form konsultasi di website ini, tim kami akan menghubungi melalui WhatsApp.</p>
+            <p>
+              Client dapat menghubungi kami melalui form konsultasi
+              atau WhatsApp untuk mendiskusikan kebutuhan event.
+            </p>
           </div>
+
         </div>
+
       </div>
+
     </div>
+
   </section>
+
 
   <!-- ============================================================
      SECTION: CTA (Call To Action)
@@ -638,26 +1061,48 @@
      Form ini men-generate pesan WhatsApp otomatis (lihat js/script.js,
      bagian "CONTACT FORM -> WHATSAPP"). Nomor admin ada di WA_NUMBER.
 ============================================================ -->
-  <!-- CONTACT -->
+
+  <!-- ============================================================
+     CONTACT
+============================================================ -->
   <section id="contact" class="section-pad">
-    <div class="wrap contact-grid">
-      <div class="reveal">
+    <div class="wrap contact-section">
+
+      <!-- LEFT : FORM -->
+      <div class="contact-form-wrap reveal">
+
         <div class="eyebrow">Konsultasi</div>
+
         <h2>Ceritakan Eventmu</h2>
-        <p class="sub" style="margin:16px 0 30px;">Isi form di bawah, kami akan menyiapkan pesan konsultasi yang bisa
-          langsung kamu kirim ke WhatsApp admin kami.</p>
-        <form id="consultForm">
+
+        <p class="contact-intro">
+          Isi form di bawah, kami akan menyiapkan pesan konsultasi
+          yang bisa langsung kamu kirim ke WhatsApp admin kami.
+        </p>
+
+        <form id="consultForm" class="contact-form">
+
           <div class="form-row">
-            <div class="field"><label for="f-name">Nama Lengkap</label><input id="f-name" required
-                placeholder="Nama kamu"></div>
-            <div class="field"><label for="f-phone">Nomor WhatsApp</label><input id="f-phone" required
-                placeholder="08xxxxxxxxxx"></div>
+            <div class="field">
+              <label for="f-name">Nama Lengkap</label>
+              <input id="f-name" required placeholder="Nama kamu">
+            </div>
+
+            <div class="field">
+              <label for="f-phone">Nomor WhatsApp</label>
+              <input id="f-phone" required placeholder="08xxxxxxxxxx">
+            </div>
           </div>
-          <div class="field"><label for="f-email">Email</label><input id="f-email" type="email"
-              placeholder="nama@email.com"></div>
+
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" type="email" placeholder="nama@email.com">
+          </div>
+
           <div class="form-row">
             <div class="field">
               <label for="f-type">Jenis Event</label>
+
               <select id="f-type">
                 <option>Wedding</option>
                 <option>Birthday / Private Event</option>
@@ -668,32 +1113,145 @@
                 <option>Lainnya</option>
               </select>
             </div>
-            <div class="field"><label for="f-date">Tanggal Event</label><input id="f-date" type="date"></div>
-          </div>
-          <div class="form-row">
-            <div class="field"><label for="f-loc">Lokasi Event</label><input id="f-loc" placeholder="Kota / venue">
+
+            <div class="field">
+              <label for="f-date">Tanggal Event</label>
+              <input id="f-date" type="date">
             </div>
-            <div class="field"><label for="f-guests">Jumlah Peserta</label><input id="f-guests"
-                placeholder="cth. 100 orang"></div>
           </div>
-          <div class="field"><label for="f-budget">Estimasi Budget</label><input id="f-budget"
-              placeholder="cth. Rp20.000.000"></div>
-          <div class="field full"><label for="f-msg">Kebutuhan / Pesan</label><textarea id="f-msg"
-              placeholder="Ceritakan kebutuhan eventmu di sini..."></textarea></div>
-          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:6px;">Kirim
-            Konsultasi via WhatsApp</button>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="f-loc">Lokasi Event</label>
+              <input id="f-loc" placeholder="Kota / venue">
+            </div>
+
+            <div class="field">
+              <label for="f-guests">Jumlah Peserta</label>
+              <input id="f-guests" placeholder="Contoh: 100 orang">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-budget">Estimasi Budget</label>
+            <input id="f-budget" placeholder="Contoh: Rp20.000.000">
+          </div>
+
+          <div class="field">
+            <label for="f-msg">Kebutuhan / Pesan</label>
+
+            <textarea id="f-msg" rows="5" placeholder="Ceritakan kebutuhan eventmu di sini..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary contact-submit">
+            Kirim Konsultasi via WhatsApp
+          </button>
+
         </form>
       </div>
-      <div class="contact-info reveal">
-        <div class="info-block"><b>WhatsApp</b><a href="https://wa.me/628XXXXXXXXXX" target="_blank" rel="noopener">+62
-            8XX-XXXX-XXXX</a></div>
-        <div class="info-block"><b>Instagram</b><a href="#" target="_blank" rel="noopener">@solusieventmu</a></div>
-        <div class="info-block"><b>Email</b><a href="mailto:hello@solusieventmu.id">hello@solusieventmu.id</a></div>
-        <div class="info-block"><b>Location</b><span>Jabodetabek &amp; sekitarnya (placeholder — sesuaikan area
-            layanan)</span></div>
+
+
+      <!-- RIGHT : CONTACT INFORMATION -->
+      <div class="contact-side reveal">
+
+        <div class="contact-side-head">
+          <span>Let's Talk</span>
+          <h3>Siap Membantu<br>Eventmu.</h3>
+        </div>
+
+
+        <!-- CONTACT INFO -->
+        <div class="contact-info">
+
+          <div class="info-block">
+            <span class="info-number">01</span>
+
+            <div>
+              <b>WhatsApp</b>
+              <a href="https://wa.me/628XXXXXXXXXX" target="_blank" rel="noopener">
+                +62 8XX-XXXX-XXXX
+              </a>
+            </div>
+          </div>
+
+
+          <div class="info-block">
+            <span class="info-number">02</span>
+
+            <div>
+              <b>Instagram</b>
+              <a href="#" target="_blank" rel="noopener">
+                @solusieventmu
+              </a>
+            </div>
+          </div>
+
+
+          <div class="info-block">
+            <span class="info-number">03</span>
+
+            <div>
+              <b>Email</b>
+              <a href="mailto:hello@solusieventmu.id">
+                hello@solusieventmu.id
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- AREA LAYANAN -->
+        <div class="service-area-card">
+
+          <div class="service-area-top">
+            <span class="service-area-label">
+              AREA LAYANAN
+            </span>
+
+            <span class="service-area-dot"></span>
+          </div>
+
+          <h4>
+            Menjangkau Event
+            <span>di Berbagai Wilayah</span>
+          </h4>
+
+          <p>
+            Solusi Event Mu siap membantu penyelenggaraan event
+            sesuai kebutuhan dan lokasi client.
+          </p>
+
+          <div class="service-location">
+            <span>●</span>
+            Jabodetabek &amp; sekitarnya
+          </div>
+
+          <div class="service-location">
+            <span>●</span>
+            Bali &amp; sekitarnya
+          </div>
+
+          <div class="service-location">
+            <span>●</span>
+            seluruh Indonesia
+          </div>
+
+          <div class="service-area-line"></div>
+
+          <small>
+            * Area layanan dapat disesuaikan dengan skala
+            dan kebutuhan acara.
+          </small>
+
+        </div>
+
       </div>
+
     </div>
   </section>
+
+
 
   <!-- ============================================================
      SECTION: FOOTER
@@ -702,7 +1260,7 @@
   <footer>
     <div class="wrap footer-grid">
       <div class="footer-brand">
-        <div class="logo"><img src="./logo-icon.png" alt="Logo Solusi Event Mu"
+        <div class="logo"><img src="assets/logo-icon.png" alt="Logo Solusi Event Mu"
             class="logo-mark logo-mark-footer">Solusi<span>Event</span>Mu</div>
         <p>Partner untuk membantu client mewujudkan event yang terencana, profesional, kreatif, dan berkesan.</p>
       </div>
@@ -719,15 +1277,39 @@
         </ul>
       </div>
       <div>
-        <h4>Services</h4>
+
+        <h4>
+          Services
+        </h4>
+
         <ul>
-          <li><a href="#services">Event Organizer</a></li>
-          <li><a href="#services">Wedding</a></li>
-          <li><a href="#services">Corporate Event</a></li>
-          <li><a href="#services">Seminar</a></li>
-          <li><a href="#services">Gathering</a></li>
-          <li><a href="#services">Festival</a></li>
+
+          <li>
+            <a href="licensing.html">
+              Land &amp; Event Licensing
+            </a>
+          </li>
+
+          <li>
+            <a href="products.html">
+              Event Products
+            </a>
+          </li>
+
+          <li>
+            <a href="concepts.html">
+              Event Concepts &amp; Management
+            </a>
+          </li>
+
+          <li>
+            <a href="manpower.html">
+              Event Manpower
+            </a>
+          </li>
+
         </ul>
+
       </div>
       <div>
         <h4>Contact</h4>
@@ -759,7 +1341,7 @@
     </svg>
   </a>
 
-  <script src="./script.js"></script>
+  <script src="js/script.js"></script>
 </body>
 
 </html>
