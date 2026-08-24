@@ -898,99 +898,413 @@ h3 {
 
 #about .about-grid {
   display: grid;
-
-  grid-template-columns:
-    .9fr 1.1fr;
-
+  grid-template-columns: .9fr 1.1fr;
   gap: 70px;
-
   align-items: center;
 }
 
+
+/* ============================================================
+   ABOUT — FOTO UTAMA
+============================================================ */
+
 .about-photos {
   position: relative;
-
-  height: 520px;
+  height: 560px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.about-photos img {
-  position: absolute;
 
-  border-radius:
-    var(--radius);
+/* FOTO UTAMA */
+.about-photos .p1 {
+  position: relative;
+
+  width: 82%;
+  height: 94%;
+
+  top: auto;
+  left: auto;
 
   object-fit: cover;
-}
+  display: block;
 
-.about-photos .p1 {
-  width: 70%;
-  height: 78%;
+  border-radius: var(--radius);
 
-  top: 0;
-  left: 0;
-
+  /* shadow seperti desain sebelumnya */
   box-shadow:
-    10px 10px 0 var(--paper-dim);
+    14px 14px 0 var(--paper-dim);
+
+  z-index: 2;
 }
 
-.about-photos .p2 {
-  width: 52%;
-  height: 46%;
 
-  bottom: 0;
-  right: 0;
+/* ============================================================
+   ABOUT — FRAME DI BELAKANG FOTO
+============================================================ */
 
-  border:
-    8px solid var(--paper);
+.about-frame-line {
+  position: absolute;
 
-  box-shadow:
-    0 0 0 1px var(--paper-line);
+  top: 3%;
+  left: 8%;
+
+  width: 82%;
+  height: 94%;
+
+  border: 1.5px solid var(--grey-accent);
+  border-radius: var(--radius);
+
+  transform: translate(14px, 14px);
+
+  z-index: 1;
+  pointer-events: none;
 }
+
+
+/* ============================================================
+   ABOUT — DOT GRID
+============================================================ */
+
+.about-photos::before {
+  content: "";
+
+  position: absolute;
+
+  top: -25px;
+  right: -5px;
+
+  width: 110px;
+  height: 110px;
+
+  background-image:
+    radial-gradient(circle,
+      var(--paper-line) 1.6px,
+      transparent 1.8px);
+
+  background-size: 14px 14px;
+
+  z-index: 0;
+  pointer-events: none;
+}
+
+
+/* ============================================================
+   ABOUT — LABEL
+============================================================ */
+
+.about-visual-label {
+  position: absolute;
+
+  right: -30px;
+  bottom: 20px;
+
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+
+  font-family: var(--mono);
+  font-size: 11px;
+
+  letter-spacing: .16em;
+  text-transform: uppercase;
+
+  color: var(--ink-soft);
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  z-index: 4;
+}
+
+
+.about-visual-label::before {
+  content: "";
+
+  width: 1px;
+  height: 30px;
+
+  background: var(--coral);
+}
+
+
+/* ============================================================
+   ABOUT — TEXT
+============================================================ */
 
 .about-copy .sub {
-  margin:
-    20px 0 30px;
+  margin: 20px 0 30px;
 }
+
+
+/* ============================================================
+   ABOUT — VALUES
+   Tetap berjajar ke samping dan responsif
+============================================================ */
 
 .values {
   display: grid;
-
-  grid-template-columns:
-    repeat(3, 1fr);
-
-  gap: 26px;
-
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
   margin-top: 38px;
+  width: 100%;
+}
+
+.value {
+  position: relative;
+  padding: 22px 18px;
+  border: 1px solid var(--paper-line);
+  background: rgba(255, 255, 255, 0.02);
+  min-width: 0;
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    background 0.35s ease;
+}
+
+/* Kotak hiasan kecil di pojok */
+.value::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  width: 18px;
+  height: 18px;
+  border-top: 2px solid var(--coral);
+  border-left: 2px solid var(--coral);
+}
+
+/* Garis dekorasi kanan bawah */
+.value::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 18px;
+  height: 18px;
+  border-right: 2px solid var(--coral);
+  border-bottom: 2px solid var(--coral);
+}
+
+.value:hover {
+  transform: translateY(-5px);
+  border-color: var(--grey-accent);
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .value b {
   font-family: var(--mono);
-
   font-size: 12px;
-
   color: var(--coral);
-
   letter-spacing: .08em;
-
   text-transform: uppercase;
-
   display: block;
-
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 .value h3 {
-  font-size: 19px;
-
+  font-size: 18px;
   margin-bottom: 8px;
 }
 
 .value p {
   color: var(--ink-soft);
-
-  font-size: 14.5px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  margin: 0;
 }
 
+
+/* ============================================================
+   TABLET
+============================================================ */
+
+@media (max-width: 900px) {
+
+  .values {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .value {
+    padding: 18px 14px;
+  }
+
+  .value h3 {
+    font-size: 16px;
+  }
+
+  .value p {
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+
+}
+
+
+/* ============================================================
+   MOBILE
+   Tetap 3 kolom ke samping
+============================================================ */
+
+@media (max-width: 600px) {
+
+  .values {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 28px;
+  }
+
+  .value {
+    padding: 14px 10px;
+  }
+
+  .value::before,
+  .value::after {
+    width: 12px;
+    height: 12px;
+  }
+
+  .value b {
+    font-size: 9px;
+    margin-bottom: 8px;
+  }
+
+  .value h3 {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  .value p {
+    font-size: 10px;
+    line-height: 1.45;
+  }
+
+}
+
+
+/* ============================================================
+   MOBILE SANGAT KECIL
+============================================================ */
+
+@media (max-width: 380px) {
+
+  .values {
+    gap: 6px;
+  }
+
+  .value {
+    padding: 12px 8px;
+  }
+
+  .value h3 {
+    font-size: 12px;
+  }
+
+  .value p {
+    font-size: 9px;
+  }
+
+}
+
+/* ============================================================
+   ABOUT — HAPUS EFEK FOTO KECIL
+============================================================ */
+
+/*
+  .p2 dan .about-crop sudah tidak digunakan.
+  Tidak perlu CSS tambahan untuk keduanya.
+*/
+
+
+/* ============================================================
+   TABLET
+============================================================ */
+
+@media (max-width: 900px) {
+
+  #about .about-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .about-photos {
+    height: 520px;
+  }
+
+  .about-photos .p1 {
+    width: 75%;
+    height: 92%;
+  }
+
+  .about-frame-line {
+    left: 10%;
+    width: 75%;
+    height: 92%;
+  }
+
+  .about-visual-label {
+    right: 5%;
+  }
+
+}
+
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 600px) {
+
+  #about .about-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .about-photos {
+    height: 430px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .about-photos .p1 {
+    width: 82%;
+    height: 90%;
+
+    box-shadow:
+      10px 10px 0 var(--paper-dim);
+  }
+
+  .about-frame-line {
+    top: 4%;
+    left: 9%;
+
+    width: 82%;
+    height: 90%;
+
+    transform: translate(10px, 10px);
+  }
+
+  .about-visual-label {
+    right: 1%;
+    bottom: 10px;
+
+    font-size: 9px;
+  }
+
+  .about-visual-label::before {
+    height: 24px;
+  }
+
+  .values {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+}
 
 /* ============================================================
    SERVICES
@@ -1001,7 +1315,7 @@ h3 {
 }
 
 .services-head {
-  display: flex;
+  display: block;
 
   justify-content: space-between;
   align-items: flex-end;
@@ -1013,72 +1327,333 @@ h3 {
   flex-wrap: wrap;
 }
 
+.services-title {
+  max-width: 900px;
+}
+
+.services-title .sub {
+  margin-top: 24px;
+  max-width: 850px;
+}
+
+/* --- Service grid: 4 cards in a row on desktop --- */
 .service-grid {
   display: grid;
-
-  grid-template-columns:
-    repeat(4, 1fr);
-
-  gap: 2px;
-
-  background:
-    var(--paper-line);
-
-  border:
-    1px solid var(--paper-line);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
 }
 
 .service-card {
-  background:
-    var(--paper-dim);
-
-  padding:
-    34px 26px;
-
-  min-height: 230px;
+  background: var(--paper);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius);
+  overflow: hidden;
 
   display: flex;
   flex-direction: column;
 
-  justify-content: space-between;
+  /* Tinggi card dibuat lebih pendek */
+  min-height: 0;
 
   transition:
-    background .35s var(--ease),
-    color .35s;
+    transform .4s var(--ease),
+    box-shadow .4s var(--ease),
+    border-color .4s;
 }
 
 .service-card:hover {
-  background: var(--ink);
-  color: var(--paper);
+  transform: translateY(-6px);
+  box-shadow: 0 22px 40px rgba(20, 32, 28, .12);
+  border-color: transparent;
 }
 
-.service-card:hover .svc-num {
+.service-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--paper-dim);
+}
+
+.service-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .6s var(--ease);
+}
+
+.service-card:hover .service-image img {
+  transform: scale(1.06);
+}
+
+.service-content {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.service-number {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: .1em;
+  color: var(--coral);
+  margin-bottom: 10px;
+}
+
+.service-title {
+  font-size: 19px;
+  line-height: 1.05;
+  margin-bottom: 9px;
+}
+
+.service-description {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  flex-grow: 1;
+  margin-bottom: 18px;
+}
+
+.service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+
+  color: var(--ink);
+  width: fit-content;
+
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.service-link .arrow {
+  transition: transform .3s var(--ease);
+}
+
+.service-card:hover .service-link {
+  color: var(--coral);
+  border-color: var(--coral);
+}
+
+.service-card:hover .service-link .arrow {
+  transform: translateX(4px);
+}
+
+/* Card 03 — typography-based (no image) */
+.service-card-type {
+  background: var(--ink);
+  color: var(--paper);
+  justify-content: center;
+}
+
+.service-card-type .service-content {
+  justify-content: center;
+}
+
+.service-card-type .service-number {
   color: var(--gold);
 }
 
-.svc-num {
+.service-card-type .service-title {
+  color: var(--paper);
+}
+
+.service-card-type .service-description {
+  color: rgba(246, 242, 234, .72);
+}
+
+.service-taglist {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 14px 0 0;
+  border-top: 1px dashed rgba(246, 242, 234, .22);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.service-taglist li {
   font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: .04em;
+  color: rgba(246, 242, 234, .82);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 
-  font-size: 13px;
+.service-taglist li::before {
+  content: "—";
+  color: var(--gold);
+}
 
+.service-card-type .service-link {
+  color: var(--paper);
+  border-color: rgba(246, 242, 234, .5);
+}
+
+.service-card-type:hover .service-link {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.services-ecosystem {
+  margin-top: 46px;
+  padding-top: 34px;
+  border-top: 1px solid var(--paper-line);
+
+  font-family: var(--mono);
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  letter-spacing: .01em;
+  text-align: center;
+}
+
+.services-ecosystem b {
   color: var(--coral);
 }
 
-.service-card h3 {
-  font-size: 18px;
 
-  margin:
-    26px 0 10px;
+/* ============================================================
+   SERVICE DETAILS
+============================================================ */
 
-  line-height: 1.1;
+#service-details {
+  background: var(--paper);
+  padding-top: 90px;
+  padding-bottom: 90px;
 }
 
-.service-card p {
-  font-size: 13.5px;
+.svc-detail {
+  padding: 10px 0;
+}
 
-  color: inherit;
+.svc-detail-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 18px;
+}
 
-  opacity: .72;
+.svc-detail-num {
+  font-family: var(--display);
+  font-size: 44px;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--ink);
+  flex-shrink: 0;
+}
+
+.svc-detail-head h3 {
+  font-size: clamp(24px, 3vw, 32px);
+}
+
+.svc-detail .sub {
+  max-width: 680px;
+  margin-bottom: 28px;
+}
+
+.svc-divider {
+  height: 1px;
+  background: var(--paper-line);
+  margin: 56px 0;
+}
+
+.svc-cta {
+  cursor: pointer;
+}
+
+/* Concept tags */
+.concept-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.concept-tags span {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  border: 1px solid var(--paper-line);
+  border-radius: 20px;
+  color: var(--ink-soft);
+}
+
+/* Product grid inside Event Products detail */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 34px;
+}
+
+.product-card {
+  background: var(--paper-dim);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .35s var(--ease);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-card-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.product-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 10px;
+}
+
+.product-card-body {
+  padding: 18px 20px 22px;
+}
+
+.product-card-tag {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--coral);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.product-card-body h4 {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 6px;
+  text-transform: none;
+}
+
+.product-card-price {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink-soft);
 }
 
 
@@ -1088,75 +1663,256 @@ h3 {
 
 .why-grid {
   display: grid;
-
-  grid-template-columns:
-    .8fr 1.2fr;
-
-  gap: 60px;
+  grid-template-columns: 1.15fr 1fr;
+  /* teks tetap dapat ruang lebih lega, gambar tetap di samping */
+  gap: clamp(16px, 4vw, 60px);
+  align-items: start;
 }
 
+/* ============================================================
+   WHY LIST
+============================================================ */
+
 .why-list {
-  border-top:
-    1px solid var(--paper-line);
+  border-top: 1px solid var(--paper-line);
+  margin-top: 36px;
+  min-width: 0;
+  /* penting: cegah grid item mendorong lebar keluar di layar sempit */
 }
 
 .why-item {
   display: grid;
-
-  grid-template-columns:
-    70px 1fr;
-
-  gap: 24px;
-
-  padding: 26px 0;
-
-  border-bottom:
-    1px solid var(--paper-line);
+  grid-template-columns: clamp(28px, 5vw, 70px) 1fr;
+  gap: clamp(8px, 1.6vw, 24px);
+  padding: clamp(12px, 2vw, 26px) 0;
+  border-bottom: 1px solid var(--paper-line);
 }
 
 .why-item b {
   font-family: var(--display);
-
-  font-size: 30px;
-
+  font-size: clamp(15px, 2.6vw, 30px);
   color: transparent;
-
-  -webkit-text-stroke:
-    1px var(--ink);
+  -webkit-text-stroke: 1px var(--ink);
+  line-height: 1;
 }
 
 .why-item h3 {
-  font-size: 18px;
-
-  margin-bottom: 6px;
+  font-size: clamp(12.5px, 1.6vw, 18px);
+  margin: 0 0 4px;
+  line-height: 1.2;
 }
 
 .why-item p {
   color: var(--ink-soft);
-
-  font-size: 14.5px;
-
+  font-size: clamp(10.5px, 1.1vw, 14.5px);
+  line-height: 1.5;
   max-width: 440px;
+  margin: 0;
+}
+
+/* ============================================================
+   WHY VISUAL — tetap di samping teks di SEMUA ukuran layar
+============================================================ */
+
+:root {
+  --grey-accent: var(--ink-soft);
 }
 
 .why-visual {
   position: relative;
+  margin-top: clamp(0px, 10vw, 145px);
 
-  border-radius:
-    var(--radius);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
 
-  overflow: hidden;
+  min-width: 0;
+  padding: 0 clamp(6px, 2.2vw, 26px) clamp(6px, 2.2vw, 26px) 0;
 }
 
-.why-visual img {
-  width: 100%;
-  height: 100%;
+/* --- Dot-grid pattern (disembunyikan di layar sangat sempit biar tidak sesak) --- */
+.why-visual::after {
+  content: "";
+  position: absolute;
 
-  min-height: 480px;
+  top: clamp(-14px, -2.8vw, -28px);
+  left: clamp(-10px, -2.2vw, -22px);
+
+  width: clamp(40px, 9vw, 130px);
+  height: clamp(40px, 9vw, 130px);
+
+  background-image: radial-gradient(circle, var(--paper-line) 1.6px, transparent 1.8px);
+  background-size: 12px 12px;
+
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* --- Frame offset dashed abu-abu --- */
+.why-visual:not(:has(.frame-border))::before,
+.why-visual .frame-border {
+  content: "";
+  position: absolute;
+
+  width: 100%;
+  max-width: 480px;
+  height: clamp(140px, 42vw, 660px);
+
+  border: 1.5px dashed var(--grey-accent);
+  border-radius: var(--radius);
+
+  transform: translate(clamp(4px, 1vw, 14px), clamp(4px, 1vw, 14px));
+
+  z-index: 0;
+  pointer-events: none;
+}
+
+.why-visual .frame-border {
+  top: 0;
+  left: 50%;
+  transform: translate(calc(-50% + clamp(4px, 1vw, 14px)), clamp(4px, 1vw, 14px));
+}
+
+/* --- Corner crop-marks (mengecil proporsional, tetap terlihat rapi walau kecil) --- */
+.why-visual-inner {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 480px;
+  min-width: 0;
+
+  background-image:
+    linear-gradient(var(--grey-accent), var(--grey-accent)),
+    linear-gradient(var(--grey-accent), var(--grey-accent)),
+    linear-gradient(var(--grey-accent), var(--grey-accent)),
+    linear-gradient(var(--grey-accent), var(--grey-accent)),
+    linear-gradient(var(--grey-accent), var(--grey-accent)),
+    linear-gradient(var(--grey-accent), var(--grey-accent)),
+    linear-gradient(var(--grey-accent), var(--grey-accent)),
+    linear-gradient(var(--grey-accent), var(--grey-accent));
+
+  background-repeat: no-repeat;
+  background-size:
+    2px 16px, 16px 2px,
+    2px 16px, 16px 2px,
+    2px 16px, 16px 2px,
+    2px 16px, 16px 2px;
+
+  background-position:
+    -6px -6px, -6px -6px,
+    calc(100% + 6px) -6px, calc(100% - 10px) -6px,
+    -6px calc(100% + 6px), -6px calc(100% - 10px),
+    calc(100% + 6px) calc(100% - 10px), calc(100% - 10px) calc(100% + 6px);
+}
+
+/* Gambar */
+.why-visual-inner img {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  height: clamp(140px, 42vw, 660px);
 
   object-fit: cover;
+  display: block;
+
+  border-radius: var(--radius);
+  box-shadow: 0 12px 30px rgba(20, 32, 28, .16);
 }
 
+/* --- Label vertikal mono (disembunyikan otomatis kalau ruang sudah terlalu sempit) --- */
+.why-visual-label {
+  position: absolute;
+  right: -6px;
+  bottom: clamp(8px, 3vw, 30px);
+
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+
+  font-family: var(--mono);
+  font-size: clamp(8px, 1vw, 11px);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+
+  color: var(--ink-soft);
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  z-index: 2;
+}
+
+.why-visual-label::before {
+  content: "";
+  width: 1px;
+  height: clamp(16px, 3vw, 34px);
+  background: var(--coral);
+}
+
+/* ============================================================
+   RESPONSIVE — hanya menyesuaikan RASIO kolom & dekorasi,
+   layout tetap 2 kolom (gambar tetap di samping teks)
+============================================================ */
+
+@media (max-width: 900px) {
+  .why-grid {
+    grid-template-columns: 1.05fr 1fr;
+  }
+}
+
+.about-photos::before {
+  width: 80px;
+  height: 80px;
+  top: -18px;
+}
+
+.about-visual-label {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .why-grid {
+    grid-template-columns: 1fr 0.85fr;
+    /* teks dapat porsi sedikit lebih besar, gambar tetap muat di samping */
+    gap: 14px;
+  }
+
+  .about-photos::before,
+  .about-frame-line {
+    display: none;
+  }
+
+  .why-visual {
+    margin-top: 0;
+    align-self: center;
+  }
+
+  /* dekorasi disembunyikan di layar paling sempit supaya gambar tidak makin tergencet */
+  .why-visual::after,
+  .why-visual-label {
+    display: none;
+  }
+
+  .why-visual .frame-border,
+  .why-visual:not(:has(.frame-border))::before {
+    transform: translate(3px, 3px);
+  }
+}
+
+@media (max-width: 380px) {
+  .why-grid {
+    grid-template-columns: 1fr 0.75fr;
+    gap: 10px;
+  }
+
+  .why-item {
+    grid-template-columns: 22px 1fr;
+    gap: 6px;
+    padding: 8px 0;
+  }
+}
 
 /* ============================================================
    PORTFOLIO
@@ -1692,93 +2448,268 @@ h3 {
 
 
 /* ============================================================
-   WORKFLOW
+   WORKFLOW — RESPONSIVE HORIZONTAL TIMELINE
 ============================================================ */
 
 .workflow-track {
-  display: grid;
-
-  grid-template-columns:
-    repeat(5, 1fr);
-
-  gap: 0;
-
   position: relative;
-
+  display: grid;
+  grid-template-columns: repeat(5, minmax(180px, 1fr));
+  gap: 0;
   margin-top: 60px;
+  width: 100%;
 }
 
+/* Garis utama timeline */
 .workflow-track::before {
   content: "";
-
   position: absolute;
 
-  top: 17px;
-  left: 0;
-  right: 0;
+  top: 25px;
+  left: 10%;
+  right: 10%;
 
   height: 1px;
+  background: var(--paper-line);
 
-  background:
-    var(--paper-line);
+  z-index: 0;
 }
 
+/* Setiap step */
 .wf-step {
   position: relative;
+  text-align: center;
+  padding: 0 20px;
 
-  padding-right: 20px;
+  min-width: 0;
 }
 
+/* Nomor / titik */
 .wf-dot {
-  width: 34px;
-  height: 34px;
+  position: relative;
 
-  border-radius: 50%;
+  width: 52px;
+  height: 52px;
 
-  background: var(--paper);
-
-  border:
-    1px solid var(--ink);
+  margin: 0 auto 24px;
 
   display: flex;
-
   align-items: center;
   justify-content: center;
 
+  background: var(--paper);
+  border: 1px solid var(--ink);
+
+  border-radius: 50%;
+
   font-family: var(--mono);
-
   font-size: 12px;
+  font-weight: 600;
 
-  position: relative;
+  z-index: 2;
 
-  z-index: 1;
-
-  margin-bottom: 22px;
-
-  transition: .3s;
+  transition:
+    transform .3s ease,
+    background .3s ease,
+    color .3s ease;
 }
+
+/* Hover */
+/* ============================================================
+   WORKFLOW — HOVER ORANGE
+============================================================ */
 
 .wf-step:hover .wf-dot {
+  transform: translateY(-5px);
+
   background: var(--coral);
+  border-color: var(--coral);
+  color: var(--paper);
 
-  border-color:
-    var(--coral);
-
-  color: var(--white);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
+/* Saat step disentuh / ditekan */
+.wf-step:active .wf-dot {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: var(--paper);
+  transform: translateY(-5px);
+}
+
+/* Judul */
 .wf-step h3 {
-  font-size: 16.5px;
-
-  margin-bottom: 8px;
+  font-size: 17px;
+  margin-bottom: 10px;
+  white-space: nowrap;
 }
 
+/* Deskripsi */
 .wf-step p {
-  font-size: 13.5px;
+  max-width: 190px;
+  margin: 0 auto;
 
   color: var(--ink-soft);
+
+  font-size: 14px;
+  line-height: 1.6;
 }
 
+
+/* ============================================================
+   TABLET
+============================================================ */
+
+@media (max-width: 1000px) {
+
+  .workflow-track {
+    grid-template-columns: repeat(5, minmax(170px, 1fr));
+    margin-top: 50px;
+  }
+
+  .wf-step {
+    padding: 0 12px;
+  }
+
+  .wf-step h3 {
+    font-size: 16px;
+  }
+
+  .wf-step p {
+    font-size: 13px;
+  }
+
+}
+
+
+/* ============================================================
+   TABLET KECIL
+   Tetap menyamping — tidak turun ke bawah
+============================================================ */
+
+@media (max-width: 768px) {
+
+  .workflow-track {
+    display: flex;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    gap: 0;
+
+    padding: 10px 10px 30px;
+
+    margin-top: 45px;
+
+    scroll-behavior: smooth;
+
+    /* supaya step tidak terpotong */
+    scroll-snap-type: x proximity;
+
+    /* sembunyikan scrollbar */
+    scrollbar-width: none;
+  }
+
+  .workflow-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Garis tetap horizontal */
+  .workflow-track::before {
+    top: 35px;
+
+    left: 70px;
+    right: auto;
+
+    width: calc(100% - 140px);
+
+    min-width: 780px;
+  }
+
+  .wf-step {
+    flex: 0 0 190px;
+
+    width: 190px;
+    min-width: 190px;
+
+    padding: 0 15px;
+
+    scroll-snap-align: center;
+  }
+
+  .wf-dot {
+    width: 50px;
+    height: 50px;
+
+    margin-bottom: 22px;
+  }
+
+  .wf-step h3 {
+    font-size: 16px;
+  }
+
+  .wf-step p {
+    font-size: 13px;
+    line-height: 1.55;
+
+    max-width: 170px;
+  }
+
+}
+
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 480px) {
+
+  .workflow-track {
+    margin-top: 40px;
+
+    padding-left: 20px;
+    padding-right: 20px;
+
+    padding-bottom: 25px;
+  }
+
+  .workflow-track::before {
+    top: 35px;
+
+    left: 45px;
+
+    width: 780px;
+  }
+
+  .wf-step {
+    flex: 0 0 170px;
+
+    width: 170px;
+    min-width: 170px;
+
+    padding: 0 10px;
+  }
+
+  .wf-dot {
+    width: 48px;
+    height: 48px;
+
+    font-size: 11px;
+  }
+
+  .wf-step h3 {
+    font-size: 15px;
+
+    white-space: normal;
+  }
+
+  .wf-step p {
+    font-size: 12.5px;
+
+    max-width: 155px;
+  }
+
+}
 
 /* ============================================================
    TESTIMONIALS
@@ -1901,70 +2832,412 @@ h3 {
 }
 
 
+
 /* ============================================================
    FAQ
+   Layout 2 kolom — responsive
 ============================================================ */
 
-.faq-item {
-  border-bottom:
+#faq {
+  position: relative;
+}
+
+
+/* ============================================================
+   FAQ CONTAINER
+============================================================ */
+
+#faq .faq-container {
+  width: 100%;
+}
+
+
+/* ============================================================
+   FAQ HEADER
+============================================================ */
+
+#faq .faq-header {
+  max-width: 760px;
+  margin-bottom: 42px;
+}
+
+#faq .faq-header h2 {
+  margin-bottom: 16px;
+}
+
+#faq .faq-intro {
+  max-width: 620px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+
+/* ============================================================
+   FAQ LIST
+============================================================ */
+
+#faq .faq-list {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  column-gap: 60px;
+  row-gap: 0;
+
+  border-top:
     1px solid var(--paper-line);
 }
 
-.faq-q {
+
+/* ============================================================
+   FAQ ITEM
+============================================================ */
+
+#faq .faq-item {
+
+  border-bottom:
+    1px solid var(--paper-line);
+
+  min-width: 0;
+}
+
+
+/* ============================================================
+   QUESTION
+============================================================ */
+
+#faq .faq-q {
+
   width: 100%;
-
-  text-align: left;
-
-  padding: 26px 0;
 
   display: flex;
 
-  justify-content: space-between;
   align-items: center;
+
+  justify-content: space-between;
 
   gap: 20px;
 
-  font-size: 17px;
+  padding: 24px 0;
 
-  font-weight: 600;
-}
+  border: none;
 
-.faq-icon {
-  font-family: var(--mono);
+  background: transparent;
 
-  font-size: 20px;
+  color: var(--ink);
 
-  color: var(--coral);
-
-  transition:
-    transform .3s var(--ease);
-
-  flex-shrink: 0;
-}
-
-.faq-item.open .faq-icon {
-  transform:
-    rotate(45deg);
-}
-
-.faq-a {
-  max-height: 0;
-
-  overflow: hidden;
-
-  transition:
-    max-height .35s var(--ease);
-}
-
-.faq-a p {
-  padding-bottom: 24px;
-
-  color: var(--ink-soft);
+  font-family: var(--body);
 
   font-size: 15px;
 
-  max-width: 640px;
+  font-weight: 600;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    color .25s ease,
+    padding .25s ease;
 }
+
+
+/* Text pertanyaan */
+
+#faq .faq-q>span:first-child {
+
+  min-width: 0;
+
+  padding-right: 10px;
+
+  line-height: 1.5;
+
+}
+
+
+/* Hover */
+
+#faq .faq-q:hover {
+
+  color: var(--coral);
+
+}
+
+
+/* ============================================================
+   ICON +
+============================================================ */
+
+#faq .faq-icon {
+
+  flex-shrink: 0;
+
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border:
+    1px solid var(--paper-line);
+
+  border-radius: 50%;
+
+  font-family: var(--mono);
+
+  font-size: 15px;
+
+  font-weight: 400;
+
+  color: var(--ink-soft);
+
+  transition:
+    transform .35s ease,
+    background .35s ease,
+    color .35s ease,
+    border-color .35s ease;
+}
+
+
+/* ============================================================
+   ACTIVE ICON
+============================================================ */
+
+#faq .faq-item.active .faq-icon {
+
+  transform: rotate(180deg);
+
+  background: var(--ink);
+
+  color: var(--paper);
+
+  border-color: var(--ink);
+
+}
+
+
+/* ============================================================
+   ANSWER
+============================================================ */
+
+#faq .faq-a {
+
+  display: grid;
+
+  grid-template-rows: 0fr;
+
+  opacity: 0;
+
+  transition:
+    grid-template-rows .4s ease,
+    opacity .3s ease;
+}
+
+
+/* Inner paragraph */
+
+#faq .faq-a p {
+
+  overflow: hidden;
+
+  margin: 0;
+
+  color: var(--ink-soft);
+
+  font-size: 14px;
+
+  line-height: 1.7;
+
+  padding: 0;
+
+}
+
+
+/* ============================================================
+   ACTIVE ANSWER
+============================================================ */
+
+#faq .faq-item.active .faq-a {
+
+  grid-template-rows: 1fr;
+
+  opacity: 1;
+
+}
+
+
+#faq .faq-item.active .faq-a p {
+
+  padding:
+    0 48px 24px 0;
+
+}
+
+
+/* ============================================================
+   TABLET
+============================================================ */
+
+@media (max-width: 900px) {
+
+  #faq .faq-list {
+
+    column-gap: 40px;
+
+  }
+
+  #faq .faq-q {
+
+    font-size: 14px;
+
+    padding: 22px 0;
+
+  }
+
+  #faq .faq-icon {
+
+    width: 26px;
+    height: 26px;
+
+    font-size: 14px;
+
+  }
+
+}
+
+
+/* ============================================================
+   MOBILE
+   Tetap 2 kolom seperti desktop
+============================================================ */
+
+@media (max-width: 600px) {
+
+  #faq .faq-header {
+
+    margin-bottom: 30px;
+
+  }
+
+  #faq .faq-intro {
+
+    font-size: 13.5px;
+
+    line-height: 1.65;
+
+  }
+
+
+  /*
+     Tetap dua kolom.
+     Jangan ubah menjadi 1fr agar layout
+     tetap menyamping seperti desktop.
+  */
+
+  #faq .faq-list {
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    column-gap: 20px;
+
+  }
+
+
+  #faq .faq-q {
+
+    gap: 8px;
+
+    padding: 18px 0;
+
+    font-size: 12px;
+
+    line-height: 1.4;
+
+  }
+
+
+  #faq .faq-q>span:first-child {
+
+    padding-right: 0;
+
+  }
+
+
+  #faq .faq-icon {
+
+    width: 23px;
+    height: 23px;
+
+    font-size: 12px;
+
+  }
+
+
+  #faq .faq-item.active .faq-a p {
+
+    padding:
+      0 0 18px 0;
+
+    font-size: 11.5px;
+
+    line-height: 1.6;
+
+  }
+
+}
+
+
+/* ============================================================
+   SMALL MOBILE
+   Contoh: 360px
+============================================================ */
+
+@media (max-width: 380px) {
+
+  #faq .faq-list {
+
+    column-gap: 14px;
+
+  }
+
+
+  #faq .faq-q {
+
+    font-size: 11px;
+
+    padding: 16px 0;
+
+  }
+
+
+  #faq .faq-icon {
+
+    width: 21px;
+    height: 21px;
+
+    font-size: 11px;
+
+  }
+
+
+  #faq .faq-item.active .faq-a p {
+
+    font-size: 10.5px;
+
+  }
+
+}
+
+
+
+
 
 
 /* ============================================================
@@ -2027,127 +3300,567 @@ h3 {
    CONTACT
 ============================================================ */
 
-.contact-grid {
+
+/* ============================================================
+   CONTACT — MAIN LAYOUT
+============================================================ */
+
+#contact {
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-section {
   display: grid;
-
-  grid-template-columns:
-    1fr 1fr;
-
-  gap: 70px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, .75fr);
+  gap: 80px;
+  align-items: start;
 }
 
-.form-row {
+
+/* ============================================================
+   CONTACT — LEFT / FORM
+============================================================ */
+
+.contact-form-wrap {
+  min-width: 0;
+}
+
+.contact-form-wrap h2 {
+  max-width: 650px;
+}
+
+.contact-intro {
+  max-width: 620px;
+  margin: 18px 0 34px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+
+/* FORM */
+
+.contact-form {
+  width: 100%;
+}
+
+.contact-form .form-row {
   display: grid;
-
-  grid-template-columns:
-    1fr 1fr;
-
-  gap: 16px;
-
-  margin-bottom: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
-.field {
-  margin-bottom: 16px;
+.contact-form .field {
+  margin-bottom: 20px;
+  min-width: 0;
 }
 
-.field.full {
-  grid-column: 1 / -1;
-}
-
-label {
+.contact-form label {
   display: block;
+  margin-bottom: 8px;
 
   font-family: var(--mono);
-
-  font-size: 11.5px;
-
-  letter-spacing: .06em;
-
+  font-size: 11px;
+  letter-spacing: .08em;
   text-transform: uppercase;
 
   color: var(--ink-soft);
-
-  margin-bottom: 8px;
 }
 
-input,
-select,
-textarea {
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
   width: 100%;
+  box-sizing: border-box;
 
-  padding:
-    13px 14px;
+  border: 1px solid var(--paper-line);
+  border-radius: 4px;
 
-  background: var(--paper);
-
-  border:
-    1px solid var(--paper-line);
-
-  border-radius:
-    var(--radius);
-
-  font-family: var(--body);
-
-  font-size: 14.5px;
-
+  background: transparent;
   color: var(--ink);
 
-  transition:
-    border .25s;
-}
+  padding: 13px 15px;
 
-input:focus,
-select:focus,
-textarea:focus {
+  font-family: inherit;
+  font-size: 14px;
+
   outline: none;
 
-  border-color:
-    var(--coral);
+  transition:
+    border-color .25s ease,
+    box-shadow .25s ease,
+    background .25s ease;
 }
 
-textarea {
+.contact-form input,
+.contact-form select {
+  height: 48px;
+}
+
+.contact-form textarea {
+  min-height: 130px;
   resize: vertical;
-
-  min-height: 100px;
+  line-height: 1.6;
 }
 
-.contact-info {
-  display: flex;
-
-  flex-direction: column;
-
-  gap: 24px;
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: var(--ink-soft);
+  opacity: .65;
 }
 
-.info-block {
-  padding:
-    22px 0;
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  border-color: var(--coral);
 
-  border-top:
-    1px solid var(--paper-line);
+  box-shadow:
+    0 0 0 3px rgba(220, 104, 76, .08);
 }
 
-.info-block b {
+.contact-submit {
+  width: 100%;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+
+/* ============================================================
+   CONTACT — RIGHT SIDE
+============================================================ */
+
+.contact-side {
+  position: relative;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+
+/* HEADER */
+
+.contact-side-head {
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--paper-line);
+}
+
+.contact-side-head span {
+  display: block;
+
+  margin-bottom: 12px;
+
   font-family: var(--mono);
-
-  font-size: 11.5px;
-
-  letter-spacing: .08em;
-
+  font-size: 11px;
+  letter-spacing: .16em;
   text-transform: uppercase;
 
   color: var(--coral);
+}
 
+.contact-side-head h3 {
+  margin: 0;
+
+  font-family: var(--display);
+  font-size: clamp(32px, 4vw, 50px);
+  line-height: .98;
+  letter-spacing: -.03em;
+}
+
+
+/* ============================================================
+   CONTACT INFORMATION
+============================================================ */
+
+.contact-info {
+  border-bottom: 1px solid var(--paper-line);
+}
+
+.info-block {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+
+  gap: 14px;
+
+  padding: 21px 0;
+
+  border-bottom: 1px solid var(--paper-line);
+}
+
+.info-block:last-child {
+  border-bottom: none;
+}
+
+.info-number {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--coral);
+
+  padding-top: 2px;
+}
+
+.info-block b {
   display: block;
 
-  margin-bottom: 8px;
+  margin-bottom: 5px;
+
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .info-block a,
 .info-block span {
-  font-size: 16px;
+  display: inline-block;
+
+  color: var(--ink-soft);
+
+  font-size: 14px;
+  line-height: 1.5;
+
+  text-decoration: none;
+
+  transition: color .25s ease;
 }
+
+.info-block a:hover {
+  color: var(--coral);
+}
+
+
+/* ============================================================
+   AREA LAYANAN
+============================================================ */
+
+.service-area-card {
+  position: relative;
+
+  margin-top: 28px;
+  padding: 27px 26px 24px;
+
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius);
+
+  background: var(--paper-dim);
+
+  overflow: hidden;
+}
+
+
+/* Decorative vertical accent */
+
+.service-area-card::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 20px;
+  bottom: 20px;
+
+  width: 3px;
+
+  background: var(--coral);
+}
+
+
+/* Decorative circle */
+
+.service-area-card::after {
+  content: "";
+
+  position: absolute;
+
+  width: 120px;
+  height: 120px;
+
+  right: -45px;
+  top: -45px;
+
+  border: 1px solid var(--paper-line);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+
+/* TOP */
+
+.service-area-top {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 18px;
+}
+
+.service-area-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+
+  color: var(--coral);
+}
+
+.service-area-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: var(--coral);
+
+  box-shadow:
+    0 0 0 5px rgba(220, 104, 76, .10);
+}
+
+
+/* TITLE */
+
+.service-area-card h4 {
+  max-width: 360px;
+
+  margin: 0 0 12px;
+
+  font-family: var(--display);
+  font-size: 27px;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+
+.service-area-card h4 span {
+  color: var(--coral);
+}
+
+.service-area-card p {
+  max-width: 420px;
+
+  margin: 0 0 20px;
+
+  color: var(--ink-soft);
+
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+
+/* LOCATION ITEMS */
+
+.service-location {
+  display: flex;
+
+  align-items: center;
+  gap: 10px;
+
+  padding: 8px 0;
+
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.service-location span {
+  color: var(--coral);
+  font-size: 8px;
+}
+
+
+/* BOTTOM LINE */
+
+.service-area-line {
+  width: 100%;
+  height: 1px;
+
+  margin: 17px 0 12px;
+
+  background: var(--paper-line);
+}
+
+.service-area-card small {
+  display: block;
+
+  color: var(--ink-soft);
+
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+
+/* ============================================================
+   TABLET
+============================================================ */
+
+@media (max-width: 1000px) {
+
+  .contact-section {
+    grid-template-columns:
+      minmax(0, 1fr) minmax(280px, .72fr);
+
+    gap: 45px;
+  }
+
+  .contact-form .form-row {
+    gap: 14px;
+  }
+
+  .service-area-card {
+    padding: 24px 22px;
+  }
+
+  .service-area-card h4 {
+    font-size: 24px;
+  }
+
+}
+
+
+/* ============================================================
+   TABLET KECIL
+============================================================ */
+
+@media (max-width: 800px) {
+
+  .contact-section {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .contact-side {
+    width: 100%;
+  }
+
+  .contact-side-head h3 {
+    font-size: 40px;
+  }
+
+  .contact-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .info-block {
+    border-bottom: none;
+    padding: 20px 0;
+  }
+
+}
+
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 600px) {
+
+  .contact-section {
+    display: block;
+  }
+
+  .contact-form-wrap {
+    width: 100%;
+  }
+
+  .contact-intro {
+    margin-top: 15px;
+    margin-bottom: 28px;
+
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+
+  /* Form menjadi satu kolom */
+
+  .contact-form .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .contact-form .field {
+    margin-bottom: 17px;
+  }
+
+  .contact-form input,
+  .contact-form select {
+    height: 46px;
+  }
+
+  .contact-form textarea {
+    min-height: 120px;
+  }
+
+
+  /* CONTACT INFO */
+
+  .contact-side {
+    margin-top: 55px;
+  }
+
+  .contact-side-head {
+    padding-bottom: 22px;
+  }
+
+  .contact-side-head h3 {
+    font-size: 36px;
+  }
+
+  .contact-info {
+    display: block;
+  }
+
+  .info-block {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 10px;
+
+    padding: 17px 0;
+
+    border-bottom: 1px solid var(--paper-line);
+  }
+
+
+  /* AREA LAYANAN */
+
+  .service-area-card {
+    margin-top: 25px;
+    padding: 23px 20px 21px;
+  }
+
+  .service-area-card h4 {
+    font-size: 24px;
+    line-height: 1.08;
+  }
+
+  .service-area-card p {
+    font-size: 13px;
+  }
+
+  .service-location {
+    font-size: 12.5px;
+  }
+
+}
+
+
+/* ============================================================
+   MOBILE SANGAT KECIL
+============================================================ */
+
+@media (max-width: 380px) {
+
+  .contact-side-head h3 {
+    font-size: 31px;
+  }
+
+  .service-area-card {
+    padding: 20px 17px;
+  }
+
+  .service-area-card h4 {
+    font-size: 22px;
+  }
+
+}
+
 
 
 /* ============================================================
@@ -2318,6 +4031,10 @@ footer {
       repeat(2, 1fr);
   }
 
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .case-steps {
     grid-template-columns:
       repeat(2, 1fr);
@@ -2472,6 +4189,10 @@ footer {
       1fr 1fr;
   }
 
+  .product-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .portfolio-grid {
     grid-template-columns:
       1fr 1fr;
@@ -2590,6 +4311,10 @@ footer {
     grid-template-columns: 1fr;
   }
 
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
 
   /* ABOUT */
   .about-photos {
@@ -2605,6 +4330,16 @@ footer {
 
   .stat-item b {
     font-size: 40px;
+  }
+
+
+  /* SERVICE DETAILS */
+  .svc-detail-head {
+    gap: 16px;
+  }
+
+  .svc-detail-num {
+    font-size: 32px;
   }
 
 
@@ -2643,32 +4378,748 @@ footer {
 
 
 /* ============================================================
-   REDUCED MOTION
+
+
+
+   CLIENT LOGOS — CLEAN LOGO DISPLAY
+
+
+
 ============================================================ */
 
-@media (prefers-reduced-motion: reduce) {
 
-  html {
-    scroll-behavior: auto;
+
+.client-section {
+
+
+
+  margin-top: 70px;
+
+
+
+  padding-bottom: 35px;
+
+
+
+}
+
+
+
+
+
+/* HEADER */
+
+
+
+.client-heading {
+
+
+
+  display: flex;
+
+
+
+  align-items: center;
+
+
+
+  justify-content: center;
+
+
+
+  gap: 24px;
+
+
+
+  margin-bottom: 42px;
+
+
+
+  text-align: center;
+
+
+
+}
+
+
+
+.client-heading>div {
+
+
+
+  min-width: 260px;
+
+
+
+}
+
+
+
+.client-heading .eyebrow {
+
+
+
+  justify-content: center;
+
+
+
+  margin-bottom: 8px;
+
+
+
+}
+
+
+
+.client-heading h3 {
+
+
+
+  margin: 0;
+
+
+
+  font-family: "Inter", sans-serif;
+
+
+
+  font-size: 18px;
+
+
+
+  font-weight: 500;
+
+
+
+  color: var(--cream);
+
+
+
+}
+
+
+
+.client-line {
+
+
+
+  width: 80px;
+
+
+
+  height: 1px;
+
+
+
+  background: rgba(227, 164, 41, .35);
+
+
+
+}
+
+
+
+
+
+/* ============================================================
+
+
+
+   LOGO AREA
+
+
+
+============================================================ */
+
+
+
+/* ============================================================
+   LOGO AREA — badge bulat seragam, center, tetap 1 baris
+============================================================ */
+
+.client-logo-track {
+  display: flex;
+  flex-wrap: nowrap;
+  /* paksa 1 baris di semua ukuran layar */
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+
+  gap: clamp(16px, 4vw, 60px);
+  /* jarak antar logo mengecil otomatis */
+
+  overflow-x: auto;
+  /* jaga-jaga di layar sangat sempit, scroll halus bukan patah baris */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.client-logo-track::-webkit-scrollbar {
+  display: none;
+}
+
+.client-logo {
+  flex: 0 0 auto;
+  /* logo tidak menyusut/melebar tak terkendali, size diatur lewat width/height di bawah */
+
+  width: clamp(64px, 11vw, 120px);
+  height: clamp(64px, 11vw, 120px);
+
+  border-radius: 50%;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: transform .35s ease;
+}
+
+.client-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* badge sudah bulat penuh dari sumbernya */
+
+  filter: grayscale(100%);
+  opacity: .8;
+
+  transition:
+    filter .35s ease,
+    opacity .35s ease,
+    transform .35s ease;
+}
+
+.client-logo:hover {
+  transform: translateY(-5px);
+}
+
+.client-logo:hover img {
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 600px) {
+  .client-logo-track {
+    gap: 14px;
+    padding: 0 4px 6px;
+    /* ruang kecil biar badge terakhir tidak kepotong pas discroll */
+    justify-content: flex-start;
+    /* di layar sempit, center bikin logo pertama kepotong; scroll dari kiri lebih aman */
   }
 
-  .marquee-track {
-    animation: none;
+  .client-logo {
+    width: 58px;
+    height: 58px;
+  }
+}
+
+
+
+
+
+/* ============================================================
+
+
+
+   LOGO
+
+
+
+============================================================ */
+
+
+
+.client-logo {
+
+
+
+  height: 120px;
+
+
+
+  display: flex;
+
+
+
+  align-items: center;
+
+
+
+  justify-content: center;
+
+
+
+  background: transparent;
+
+
+
+  border: none;
+
+
+
+  padding: 10px;
+
+
+
+  transition:
+
+
+
+    transform .35s ease,
+
+
+
+    opacity .35s ease;
+
+
+
+}
+
+
+
+
+
+/* GAMBAR LOGO */
+
+
+
+.client-logo img {
+
+
+
+  display: block;
+
+
+
+  width: auto;
+
+
+
+  height: auto;
+
+
+
+  max-width: 180px;
+
+
+
+  max-height: 80px;
+
+
+
+  object-fit: contain;
+
+
+
+  filter: grayscale(100%);
+
+
+
+  opacity: .55;
+
+
+
+  transition:
+
+
+
+    filter .35s ease,
+
+
+
+    opacity .35s ease,
+
+
+
+    transform .35s ease;
+
+
+
+}
+
+
+
+
+
+/* ============================================================
+
+
+
+   HOVER
+
+
+
+============================================================ */
+
+
+
+.client-logo:hover {
+
+
+
+  transform: translateY(-5px);
+
+
+
+}
+
+
+
+
+
+.client-logo:hover img {
+
+
+
+  filter: grayscale(0%);
+
+
+
+  opacity: 1;
+
+
+
+  transform: scale(1.08);
+
+
+
+}
+
+
+
+
+
+/* ============================================================
+
+
+
+   CAPTION
+
+
+
+============================================================ */
+
+
+
+.client-caption {
+
+
+
+  text-align: center;
+
+
+
+  margin: 30px auto 0;
+
+
+
+  max-width: 550px;
+
+
+
+  font-size: 13px;
+
+
+
+  line-height: 1.7;
+
+
+
+  color: rgba(246, 242, 234, .45);
+
+
+
+}
+
+
+
+
+
+/* ============================================================
+
+
+
+   TABLET
+
+
+
+============================================================ */
+
+
+
+@media (max-width: 900px) {
+
+
+
+  .client-logo-track {
+
+
+
+    grid-template-columns: repeat(2, 1fr);
+
+
+
+    gap: 30px;
+
+
+
   }
 
-  .reveal {
-    opacity: 1;
 
-    transform: none;
 
-    transition: none;
+}
+
+
+
+
+
+/* ============================================================
+
+
+
+   MOBILE
+
+
+
+============================================================ */
+
+
+
+@media (max-width: 600px) {
+
+
+
+  .client-section {
+
+
+
+    margin-top: 50px;
+
+
+
   }
 
-  .hero-bg img {
-    transition: none;
+
+
+  .client-heading {
+
+
+
+    gap: 12px;
+
+
+
   }
 
-  .hero-copy {
-    animation: none;
+
+
+  .client-heading>div {
+
+
+
+    min-width: auto;
+
+
+
   }
+
+
+
+  .client-heading h3 {
+
+
+
+    font-size: 15px;
+
+
+
+  }
+
+
+
+  .client-line {
+
+
+
+    width: 35px;
+
+
+
+  }
+
+
+
+  .client-logo-track {
+
+
+
+    grid-template-columns: repeat(2, 1fr);
+
+
+
+    gap: 20px;
+
+
+
+  }
+
+
+
+  .client-logo {
+
+
+
+    height: 90px;
+
+
+
+  }
+
+
+
+  .client-logo img {
+
+
+
+    max-width: 130px;
+
+
+
+    max-height: 60px;
+
+
+
+  }
+
+
+
+  .client-caption {
+
+
+
+    font-size: 12px;
+
+
+
+    padding: 0 20px;
+
+
+
+  }
+
+
+
+}
+
+
+
+.client-logo {
+
+
+
+  width: 100px;
+
+
+
+  height: 100px;
+
+
+
+  border-radius: 50%;
+
+
+
+  overflow: hidden;
+
+
+
+  display: flex;
+
+
+
+  align-items: center;
+
+
+
+  justify-content: center;
+
+
+
+  transition: transform .35s ease;
+
+
+
+}
+
+
+
+.client-logo img {
+
+
+
+  width: 100%;
+
+
+
+  height: 100%;
+
+
+
+  object-fit: cover;
+
+
+
+  /* karena sumbernya sudah kanvas bulat penuh */
+
+
+
+  filter: grayscale(100%);
+
+
+
+  opacity: .8;
+
+
+
+  transition: filter .35s ease, opacity .35s ease, transform .35s ease;
+
+
+
+}
+
+
+
+.client-logo:hover {
+
+
+
+  transform: translateY(-5px);
+
+
+
+}
+
+
+
+.client-logo:hover img {
+
+
+
+  filter: grayscale(0%);
+
+
+
+  opacity: 1;
+
+
+
 }
